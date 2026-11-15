@@ -119,6 +119,7 @@ create_obj()
 {
     register THING *obj;
     register char ch, bless;
+    register int had;
 
     obj = new_item();
     obj->o_damage = obj->o_hurldmg = "0x0";
@@ -195,7 +196,10 @@ create_obj()
 	msg("how much?");
 	get_num(&obj->o_goldval, stdscr);
     }
+    had = Inpack;
     add_pack(obj, FALSE);
+    if (Inpack == had)
+	discard(obj);
 }
 #endif
 
