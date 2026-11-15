@@ -106,6 +106,24 @@ open_score()
     setgid(getgid());
 }
 
+#ifdef CHECKTIME
+/*
+ * let_alarm:
+ *	Let the alarm of the load check through, which the game may have
+ *	been started with held back, and which is held back while
+ *	checkout() runs
+ */
+static
+let_alarm()
+{
+    sigset_t set;
+
+    sigemptyset(&set);
+    sigaddset(&set, SIGALRM);
+    sigprocmask(SIG_UNBLOCK, &set, (sigset_t *) NULL);
+}
+#endif
+
 /*
  * setup:
  *	Get starting setup for all games
@@ -138,6 +156,7 @@ setup()
 #endif
 #ifdef CHECKTIME
     signal(SIGALRM, checkout);
+    let_alarm();
     alarm(CHECKTIME * 60);
     Num_checks = 0;
 #endif
@@ -250,21 +269,22 @@ checkout()
 	"Please save your game.  You have %0.1f minutes",
 	"Last warning.  You have %0.1f minutes to leave",
     };
-    int checktime;
+    int checktime, n;
 
     signal(SIGALRM, checkout);
+    let_alarm();
     if (too_much())
     {
 	if (author())
 	{
-	    Num_checks = 1;
+	    n = Num_checks = 1;
 	    chmsg("The load is rather high, O exaulted one");
 	}
-	else if (Num_checks++ == 3)
+	else if ((n = ++Num_checks) > 3)
 	    fatal("Sorry.  You took too long.  You are dead\n");
-	checktime = (CHECKTIME * 60) / Num_checks;
+	checktime = (CHECKTIME * 60) / n;
 	alarm(checktime);
-	chmsg(msgs[Num_checks - 1], ((double) checktime / 60.0));
+	chmsg(msgs[n - 1], ((double) checktime / 60.0));
     }
     else
     {
