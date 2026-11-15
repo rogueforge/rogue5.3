@@ -701,7 +701,7 @@ norm:
     if (get_str(Prbuf, stdscr) == NORM)
     {
 	if (*guess != NULL)
-	    cfree(*guess);
+	    free(*guess);
 	*guess = malloc((unsigned int) strlen(Prbuf) + 1);
 	strcpy(*guess, Prbuf);
     }

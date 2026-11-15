@@ -506,7 +506,7 @@ register struct obj_info *info;
     {
 	if (info->oi_guess)
 	{
-	    cfree(info->oi_guess);
+	    free(info->oi_guess);
 	    info->oi_guess = NULL;
 	}
     }
@@ -516,7 +516,7 @@ register struct obj_info *info;
 	if (get_str(Prbuf, stdscr) == NORM)
 	{
 	    if (info->oi_guess != NULL)
-		cfree(info->oi_guess);
+		free(info->oi_guess);
 	    info->oi_guess = malloc((unsigned int) strlen(Prbuf) + 1);
 	    strcpy(info->oi_guess, Prbuf);
 	}

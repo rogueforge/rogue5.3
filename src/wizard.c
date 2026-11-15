@@ -79,7 +79,7 @@ register struct obj_info *info;
     guess = &info[obj->o_which].oi_guess;
     if (*guess)
     {
-	cfree(*guess);
+	free(*guess);
 	*guess = NULL;
     }
 }
