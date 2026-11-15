@@ -225,7 +225,7 @@ over:
 		    else
 			After = FALSE;
 		when 'D': After = FALSE; discovered();
-		when CTRL('P'): After = FALSE; msg(Huh);
+		when CTRL('P'): After = FALSE; msg("%s", Huh);
 		when CTRL('R'):
 		    After = FALSE;
 		    clearok(curscr,TRUE);
