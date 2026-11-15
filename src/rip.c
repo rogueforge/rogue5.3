@@ -47,6 +47,7 @@ char monst;
     register int i;
     register SCORE *sc2;
     register SCORE *top_ten, *endp;
+    extern int (*tstp_handler)();
     register FILE *outf;
 #ifdef MASTER
     int prflags = 0;
@@ -65,6 +66,10 @@ char monst;
     if (flags >= 0)
     {
 	endwin();
+#ifdef SIGTSTP
+	signal(SIGTSTP,
+	    tstp_handler == (int (*)()) SIG_IGN ? SIG_IGN : SIG_DFL);
+#endif
 #ifdef TIOCGLTC
 	Ltc.t_dsuspc = Orig_dsusp;
 	ioctl(1, TIOCSLTC, &Ltc);

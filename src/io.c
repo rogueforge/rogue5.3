@@ -7,6 +7,7 @@
 #include <curses.h>
 #include <ctype.h>
 #include <errno.h>
+#include <signal.h>
 #include "rogue.h"
 
 /*
@@ -149,8 +150,12 @@ readchar()
 {
     register int cnt;
     static char c;
+    extern int (*tstp_handler)();
 
     cnt = 0;
+#ifdef SIGTSTP
+    signal(SIGTSTP, tstp_handler);
+#endif
     keep_scr();
     errno = 0;
     while (read(0, &c, 1) <= 0)
