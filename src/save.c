@@ -270,10 +270,7 @@ char **envp;
 #endif
 
     environ = envp;
-    gettmode();
-    if ((sp = getenv("TERM")) == NULL)
-	sp = Def_term;
-    setterm(sp);
+    setterm(getenv("TERM"));
     strcpy(File_name, file);
     setup();
     clearok(curscr, TRUE);
