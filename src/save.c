@@ -147,7 +147,10 @@ gotfile:
     } while (savef == NULL);
 
     save_file(savef);
-    /* NOTREACHED */
+    c = errno;
+    unlink(File_name);
+    touchwin(stdscr);
+    msg(strerror(c));
 }
 
 /*
@@ -172,8 +175,9 @@ int sig;
 	unlink(File_name);
     if (File_name[0] != '\0'
 	&& (i = open(File_name, O_WRONLY|O_CREAT|O_EXCL, 0400)) >= 0
-	&& (savef = fdopen(i, "w")) != NULL)
-	    save_file(savef);
+	&& (savef = fdopen(i, "w")) != NULL
+	&& !save_file(savef))
+	    unlink(File_name);
     exit(0);
 }
 
@@ -219,7 +223,9 @@ register FILE *savef;
     fflush(savef);
     fstat(fileno(savef), &Sbuf);
     fwrite(&Sbuf.st_ctime, sizeof Sbuf.st_ctime, 1, savef);
-    fclose(savef);
+    y = ferror(savef);
+    if (fclose(savef) == EOF || y)
+	return FALSE;
     exit(0);
 }
 
