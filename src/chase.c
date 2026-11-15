@@ -313,7 +313,8 @@ coord *ee;
 	 * get a valid random move
 	 */
 	Ch_ret = *rndmove(tp);
-	if (moat(Ch_ret.y, Ch_ret.x) != NULL)
+	if (moat(Ch_ret.y, Ch_ret.x) != NULL
+	    || (ce(Ch_ret, Hero) && !ce(*ee, Hero)))
 	    Ch_ret = tp->t_pos;
 	curdist = dist_cp(&Ch_ret, ee);
 	/*
@@ -374,6 +375,8 @@ coord *ee;
 		     * It can also be a Xeroc, which we shouldn't step on
 		     */
 		    if ((obj = moat(y, x)) != NULL && obj->t_type == 'X')
+			continue;
+		    if (ce(tryp, Hero) && !ce(*ee, Hero))
 			continue;
 		    /*
 		     * If we didn't find any scrolls at this place or it
