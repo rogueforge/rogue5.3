@@ -9,6 +9,7 @@
 #include <time.h>
 #include <signal.h>
 #include <sys/types.h>
+#include <sys/resource.h>
 #include <pwd.h>
 #include <ctype.h>
 #include <term.h>
@@ -54,6 +55,7 @@ char monst;
 #endif
     int (*fp)();
     int uid;
+    struct rlimit lim;
     static char *reason[] = {
 	"killed",
 	"quit",
@@ -230,6 +232,9 @@ char monst;
     /*
      * Update the list file
      */
+    if (getrlimit(RLIMIT_FSIZE, &lim) == 0
+	&& lim.rlim_cur < numscores * sizeof (SCORE))
+	    sc2 = NULL;
     if (sc2 != NULL)
     {
 	if (lock_sc())
