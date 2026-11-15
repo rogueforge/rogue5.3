@@ -42,6 +42,8 @@ rogue: $(OBJS)
 
 $(OBJS): rogue.h extern.h
 
+.PHONY: install check clean
+
 install:
 	(umask 022 && mkdir -p "$$(dirname "$(SCOREFILE)")")
 	test -f "$(SCOREFILE)" || (umask 077 && : > "$(SCOREFILE)")
