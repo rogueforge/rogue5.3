@@ -113,7 +113,11 @@ gotfile:
     } while (savef == NULL);
 
     save_file(savef);
-    /* NOTREACHED */
+    c = errno;
+    unlink(File_name);
+    touchwin(stdscr);
+    msg(strerror(c));
+    return FALSE;
 }
 
 /*
@@ -139,8 +143,9 @@ int sig;
 	unlink(File_name);
     if (File_name[0] != '\0'
 	&& (i = open(File_name, O_WRONLY|O_CREAT|O_EXCL, 0400)) >= 0
-	&& (savef = fdopen(i, "w")) != NULL)
-	    save_file(savef);
+	&& (savef = fdopen(i, "w")) != NULL
+	&& !save_file(savef))
+	    unlink(File_name);
     endwin();
     exit(1);			/* stopped, and not at its end */
 }
@@ -152,6 +157,7 @@ int sig;
 save_file(savef)
 register FILE *savef;
 {
+    register int y;
     extern int (*tstp_handler)();
 
     mvcur(0, COLS - 1, LINES - 1, 0);
@@ -175,8 +181,14 @@ register FILE *savef;
     Frob = 0;
     fwrite(&Frob, sizeof Frob, 1, savef);
 
-    rg_save(savef);
-    fclose(savef);
+    if (!rg_save(savef))
+    {
+	fclose(savef);
+	return FALSE;
+    }
+    y = ferror(savef);
+    if (fclose(savef) == EOF || y)
+	return FALSE;
     exit(rg_fresh() ? 1 : 0);	/* 0 is not for a file that was only read */
 }
 
