@@ -91,6 +91,7 @@ over:
     else if (on(Player, ISHELD) && ch != 'F')
     {
 	msg("you are being held");
+	Running = FALSE;
 	return;
     }
     switch (ch)
