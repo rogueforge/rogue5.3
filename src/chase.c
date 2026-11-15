@@ -273,6 +273,8 @@ register coord *runner;
 #else
     tp = moat(runner->y, runner->x);
 #endif
+    if (tp == NULL)
+	return;
     /*
      * Start the beastie running
      */
@@ -311,6 +313,8 @@ coord *ee;
 	 * get a valid random move
 	 */
 	Ch_ret = *rndmove(tp);
+	if (moat(Ch_ret.y, Ch_ret.x) != NULL)
+	    Ch_ret = tp->t_pos;
 	curdist = dist_cp(&Ch_ret, ee);
 	/*
 	 * Small chance that it will become un-confused
