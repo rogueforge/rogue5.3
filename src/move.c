@@ -339,7 +339,7 @@ THING *who;
     register THING *obj;
     register int x, y;
     char ch;
-    coord ret;  /* what we will be returning */
+    static coord ret;  /* what we will be returning */
 
     y = ret.y = who->t_pos.y + rnd(3) - 1;
     x = ret.x = who->t_pos.x + rnd(3) - 1;
