@@ -125,7 +125,7 @@ int r1, r2;
     register struct room *rpf, *rpt;
     register char rmt;
     register int distance, turn_spot, turn_distance;
-    register int rm;
+    register int rm, cnt;
     register char direc;
     static coord del, curr, turn_delta, spos, epos;
 
@@ -161,11 +161,20 @@ int r1, r2;
 	epos.x = rpt->r_pos.x;			/* end of move */
 	epos.y = rpt->r_pos.y;
 	if (!(rpf->r_flags & ISGONE))		/* if not gone pick door pos */
+	{
+	    cnt = 0;
 	    do
 	    {
 		spos.x = rpf->r_pos.x + rnd(rpf->r_max.x - 2) + 1;
 		spos.y = rpf->r_pos.y + rpf->r_max.y - 1;
-	    } while ((rpf->r_flags&ISMAZE) && !(flat(spos.y, spos.x)&F_PASS));
+	    } while ((rpf->r_flags&ISMAZE) && !(flat(spos.y, spos.x)&F_PASS)
+		&& ++cnt < 1000);
+	    if ((rpf->r_flags&ISMAZE) && !(flat(spos.y, spos.x)&F_PASS))
+		for (spos.x = rpf->r_pos.x;
+		    spos.x < rpf->r_pos.x + rpf->r_max.x - 1
+		    && !(flat(spos.y, spos.x)&F_PASS); spos.x++)
+			continue;
+	}
 	if (!(rpt->r_flags & ISGONE))
 	    do
 	    {
