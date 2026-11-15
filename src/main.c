@@ -294,7 +294,7 @@ int sig;
     static char buf[BUFSIZ];
 
     setbuf(stdout, buf);	/* throw away pending output */
-    if (!_endwin)
+    if (!isendwin())
     {
 	mvcur(0, COLS - 1, LINES - 1, 0);
 	endwin();

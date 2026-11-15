@@ -17,8 +17,6 @@ typedef struct stat STAT;
 
 extern char version[], encstr[], *strerror();
 
-extern bool _endwin;
-
 static char Frob;
 
 static STAT Sbuf;
@@ -153,7 +151,6 @@ register FILE *savef;
     Frob = 0;
     fwrite(&Frob, sizeof Frob, 1, savef);
 
-    _endwin = TRUE;
     fstat(fileno(savef), &Sbuf);
     encwrite(version, ((char *) sbrk(0) - version), savef);
     fseek(savef, (long) ((char *) &Sbuf.st_ctime - ((char *) sbrk(0) - version)), 0);
