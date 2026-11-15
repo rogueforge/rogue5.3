@@ -151,7 +151,7 @@ quaff()
 	    {
 		if (on(Player, SEEMONST))
 		    turn_see(FALSE);
-		daemon(visuals, 0, BEFORE);
+		start_daemon(visuals, 0, BEFORE);
 		Seenstairs = seen_stairs();
 	    }
 	    do_pot(P_LSD, TRUE);
