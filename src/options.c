@@ -110,6 +110,7 @@ option()
     wrefresh(Hw);
     wait_for(' ');
     clearok(curscr, TRUE);
+    touchwin(stdscr);
     After = FALSE;
 }
 
