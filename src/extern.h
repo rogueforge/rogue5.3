@@ -43,7 +43,7 @@ extern struct ltchars	Ltc;
  * Function types
  */
 
-char	*charge_str(), *choose_str(), *ctime(), *getenv(),
+char	*calloc(), *charge_str(), *choose_str(), *ctime(), *getenv(),
 	*inv_name(), *killname(), *malloc(), *nothing(), *nullstr(),
 	*num(), *pick_color(), *ring_num(), *set_mname(),
 	*strcat(), *strcpy(), *type_name(), *vowelstr();
