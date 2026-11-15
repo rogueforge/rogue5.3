@@ -269,7 +269,7 @@ WINDOW *win;
 	{
 	    if (c == '-' && win != stdscr)
 		break;
-	    else if (c == '~')
+	    else if (c == '~' && strlen(Home) < MAXINP)
 	    {
 		strcpy(buf, Home);
 		waddstr(win, Home);
@@ -411,7 +411,7 @@ register char *str;
 		     */
 		    for (str = sp + 1; *str == '='; str++)
 			continue;
-		    if (*str == '~')
+		    if (*str == '~' && op->o_opt == (int *) File_name)
 		    {
 			strcpy((char *) op->o_opt, Home);	  /* NOSTRICT */
 			start = (char *) op->o_opt + strlen(Home);/* NOSTRICT */

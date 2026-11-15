@@ -63,9 +63,15 @@ char **envp;
      * get Home and options from environment
      */
     if ((env = getenv("HOME")) != NULL)
-	strcpy(Home, env);
+	strncpy(Home, env, MAXPATH - MAXSTR);
     else if ((pw = getpwuid(getuid())) != NULL)
-	strcpy(Home, pw->pw_dir);
+	strncpy(Home, pw->pw_dir, MAXPATH - MAXSTR);
+    Home[MAXPATH - MAXSTR] = '\0';
+    if (strlen(Home) >= MAXPATH - MAXSTR)
+    {
+	printf("Sorry, the name of your home directory is too long.\n");
+	exit(1);
+    }
     strcat(Home, "/");
 
     strcpy(File_name, Home);

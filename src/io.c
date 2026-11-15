@@ -111,7 +111,7 @@ doadd(fmt, args)
 char *fmt;
 va_list args;
 {
-    static char buf[MAXSTR];
+    static char buf[BUFSIZ + MAXPATH];
 
     /*
      * Do the printf into buf
