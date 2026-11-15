@@ -6,11 +6,6 @@
 
 #include "extern.h"
 
-#ifdef	unctrl
-#undef	unctrl
-int	_putchar();
-#endif
-
 /*
  * Maximum number of different things
  */
