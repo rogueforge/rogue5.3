@@ -212,9 +212,10 @@ int *bp;
 WINDOW *win;
 {
     bool was_sf;
+    int retval;
 
     was_sf = See_floor;
-    get_bool((bool *) bp, win);
+    retval = get_bool((bool *) bp, win);
     if (was_sf != See_floor)
     {
 	if (!See_floor) {
@@ -225,6 +226,7 @@ WINDOW *win;
 	else
 	    look(FALSE);
     }
+    return retval;
 }
 
 /*
