@@ -438,7 +438,11 @@ hold_sc()
 {
 #ifdef SCOREFILE
     register int cnt;
+    static int tried = FALSE;
 
+    if (tried)
+	return Sc_held;
+    tried = TRUE;
     lseek(Fd, 0L, 0);
     for (cnt = 0; lockf(Fd, F_TLOCK, 0L) < 0; cnt++)
     {

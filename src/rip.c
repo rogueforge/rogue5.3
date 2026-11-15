@@ -124,6 +124,8 @@ char monst;
 	else if (strcmp(Prbuf, "edit") == 0)
 	    prflags = 2;
 #endif
+    if (!Noscore)
+	hold_sc();
     rd_score(top_ten, Fd);
     /*
      * Insert her in list if need be
