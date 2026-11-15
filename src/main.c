@@ -114,7 +114,7 @@ char **envp;
     lowtime = (int) time(NULL);
 #ifdef MASTER
     if (Wizard)
-	printf("Hello %s, welcome to dungeon #%d", Whoami, Dnum);
+	printf("Hello %s, welcome to dungeon #%ld", Whoami, Dnum);
     else
 #endif
 	printf("Hello %s, just a moment while I dig the dungeon...", Whoami);
@@ -329,7 +329,7 @@ shell()
 	sleep(1);
     if (pid == 0)
     {
-	execl(sh == NULL ? "/bin/sh" : sh, "shell", "-i", 0);
+	execl(sh == NULL ? "/bin/sh" : sh, "shell", "-i", (char *) 0);
 	perror("No shelly");
 	exit(-1);
     }

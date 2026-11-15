@@ -267,7 +267,7 @@ over:
 			{
 			    Noscore = TRUE;
 			    turn_see(FALSE);
-			    msg("you are suddenly as smart as Ken Arnold in dungeon #%d", Dnum);
+			    msg("you are suddenly as smart as Ken Arnold in dungeon #%ld", Dnum);
 			}
 			else
 			    msg("sorry");
