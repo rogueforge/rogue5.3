@@ -183,7 +183,7 @@ do_zap()
 	when WS_MISSILE:
 	    Ws_info[WS_MISSILE].oi_know = TRUE;
 	    bolt.o_type = '*';
-	    bolt.o_hurldmg = "1x4";
+	    bolt.o_damage = bolt.o_hurldmg = "1x4";
 	    bolt.o_hplus = 100;
 	    bolt.o_dplus = 1;
 	    bolt.o_flags = ISMISL;
@@ -315,7 +315,7 @@ char *name;
 
     bolt.o_type = WEAPON;
     bolt.o_which = FLAME;
-    bolt.o_hurldmg = "6x6";
+    bolt.o_damage = bolt.o_hurldmg = "6x6";
     bolt.o_hplus = 100;
     bolt.o_dplus = 0;
     bolt.o_flags = 0;
