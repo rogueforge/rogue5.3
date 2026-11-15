@@ -175,9 +175,7 @@ register char ch;
  */
 status()
 {
-    register int (*prfunc)();
     register int oy, ox, temp;
-    int printw();
     static int hpwidth = 0;
     static int s_hungry;
     static int s_lvl;
@@ -226,18 +224,20 @@ status()
 
     if (Stat_msg)
     {
-	prfunc = msg;
 	move(0, 0);
+	msg("Level: %d  Gold: %-5d  Hp: %*d(%*d)  Str: %2d(%d)  Arm: %-2d  Exp: %d/%ld  %s",
+	    Level, Purse, hpwidth, Pstats.s_hpt, hpwidth, Max_hp, Pstats.s_str,
+	    Max_stats.s_str, 10 - s_arm, Pstats.s_lvl, Pstats.s_exp,
+	    state_name[Hungry_state]);
     }
     else
     {
 	move(STATLINE, 0);
-	prfunc = printw;
+	printw("Level: %d  Gold: %-5d  Hp: %*d(%*d)  Str: %2d(%d)  Arm: %-2d  Exp: %d/%ld  %s",
+	    Level, Purse, hpwidth, Pstats.s_hpt, hpwidth, Max_hp, Pstats.s_str,
+	    Max_stats.s_str, 10 - s_arm, Pstats.s_lvl, Pstats.s_exp,
+	    state_name[Hungry_state]);
     }
-    (*prfunc)("Level: %d  Gold: %-5d  Hp: %*d(%*d)  Str: %2d(%d)  Arm: %-2d  Exp: %d/%ld  %s",
-	Level, Purse, hpwidth, Pstats.s_hpt, hpwidth, Max_hp, Pstats.s_str,
-	Max_stats.s_str, 10 - s_arm, Pstats.s_lvl, Pstats.s_exp,
-	state_name[Hungry_state]);
 
     clrtoeol();
     move(oy, ox);
