@@ -242,7 +242,7 @@ char **envp;
 	}
 #endif
     Mpos = 0;
-    printw(0, 0, "%s: %s", file, ctime(&sbuf2.st_mtime));
+    mvprintw(0, 0, "%s: %s", file, ctime(&sbuf2.st_mtime));
 
     /*
      * defeat multiple restarting from the same place
