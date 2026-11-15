@@ -17,7 +17,7 @@
 #ifdef CTRL
 #undef CTRL
 #endif
-#define CTRL(c)		('c' & 037)
+#define CTRL(c)		(c & 037)
 
 #undef unctrl
 
