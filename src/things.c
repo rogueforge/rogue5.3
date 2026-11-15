@@ -538,6 +538,10 @@ char *arg;
 	    getyx(Hw, y, x);
 	    if (maxlen < x)
 		maxlen = x;
+	    if (y >= Line_cnt || maxlen > COLS - 3)
+		maxlen = COLS - 3;
+	    wmove(Hw, Line_cnt, 0);
+	    wclrtoeol(Hw);
 	    Lastfmt = fmt;
 	    Lastarg = arg;
 	}
