@@ -497,7 +497,12 @@ char *arg;
 		refresh();
 		tw = newwin(Line_cnt + 1, maxlen + 2, 0, COLS - maxlen - 3);
 		sw = subwin(tw, Line_cnt + 1, maxlen + 1, 0, COLS - maxlen - 2);
-		overwrite(Hw, sw);
+		for (y = 0; y <= Line_cnt; y++)
+		{
+		    wmove(sw, y, 0);
+		    for (x = 0; x <= maxlen; x++)
+			waddch(sw, mvwinch(Hw, y, x));
+		}
 		wmove(tw, Line_cnt, 1);
 		waddstr(tw, prompt);
 		touchwin(tw);
