@@ -258,7 +258,7 @@ WINDOW *win;
     {
 	if (c == -1)
 	    continue;
-	else if (c == erasechar())	/* process erase character */
+	else if (c == erasechar() || c == '\b' || c == 0177)	/* erase */
 	{
 	    if (sp > buf)
 	    {
@@ -268,7 +268,7 @@ WINDOW *win;
 	    }
 	    continue;
 	}
-	else if (c == killchar())	/* process kill character */
+	else if (c == killchar() || c == CTRL('U'))	/* kill the line */
 	{
 	    sp = buf;
 	    wmove(win, oy, ox);
