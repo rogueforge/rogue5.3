@@ -521,6 +521,7 @@ char *arg;
 		wait_for(' ');
 		clearok(curscr, TRUE);
 		wclear(Hw);
+		touchwin(stdscr);
 	    }
 	    Newpage = TRUE;
 	    Line_cnt = 0;
