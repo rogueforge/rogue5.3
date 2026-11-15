@@ -137,10 +137,12 @@ gotfile:
 		    msg("Please answer Y or N");
 	    }
 	    msg("file name: %s", buf);
-	    unlink(File_name);
+	    if ((Sbuf.st_mode & S_IFMT) == S_IFREG)
+		unlink(buf);
 	}
 	strcpy(File_name, buf);
-	if ((savef = fopen(File_name, "w")) == NULL)
+	c = open(File_name, O_WRONLY|O_CREAT|O_EXCL, 0400);
+	if ((savef = c < 0 ? NULL : fdopen(c, "w")) == NULL)
 	    msg(strerror(errno));
     } while (savef == NULL);
 
@@ -166,8 +168,11 @@ int sig;
 	endwin();
 	exit(1);
     }
-    if (File_name[0] != '\0' && ((savef = fopen(File_name, "w")) != NULL ||
-	(unlink(File_name) >= 0 && (savef = fopen(File_name, "w")) != NULL)))
+    if (stat(File_name, &Sbuf) >= 0 && (Sbuf.st_mode & S_IFMT) == S_IFREG)
+	unlink(File_name);
+    if (File_name[0] != '\0'
+	&& (i = open(File_name, O_WRONLY|O_CREAT|O_EXCL, 0400)) >= 0
+	&& (savef = fdopen(i, "w")) != NULL)
 	    save_file(savef);
     exit(0);
 }
@@ -297,6 +302,11 @@ char **envp;
     if (sbuf2.st_uid != getuid())
     {
 	printf("Sorry, saved game is not yours.\n");
+	return FALSE;
+    }
+    if ((sbuf2.st_mode & 022) != 0)
+    {
+	printf("Sorry, saved game can be written by others.\n");
 	return FALSE;
     }
 
