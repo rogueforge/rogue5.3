@@ -6,11 +6,6 @@
 
 #include "extern.h"
 
-#ifdef	unctrl
-#undef	unctrl
-int	_putchar();
-#endif
-
 /*
  * Maximum number of different things
  */
@@ -519,4 +514,8 @@ THING	*find_obj(), *get_item(), *leave_pack(), *new_item(),
 
 struct room	*roomin();
 
+#ifdef notdef
 char	add_line(), *unctrl();
+#else
+char	add_line();
+#endif
