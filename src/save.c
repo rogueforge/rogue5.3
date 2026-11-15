@@ -76,6 +76,12 @@ quit_it:
 	    msg("");
 	    return;
 	}
+	if (buf[0] == '~' && strlen(Home) + strlen(buf) < sizeof buf)
+	{
+	    strcpy(Prbuf, buf[1] == '/' ? buf + 2 : buf + 1);
+	    strcpy(buf, Home);		/* a file in the home directory */
+	    strcat(buf, Prbuf);
+	}
 	Mpos = 0;
 gotfile:
 	/*
