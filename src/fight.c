@@ -302,7 +302,7 @@ register THING *mp;
 		    {
 			remove_mon(&mp->t_pos, mp, FALSE);
 			ch = TRUE;
-			leave_pack(steal, FALSE, FALSE);
+			steal = leave_pack(steal, TRUE, FALSE);
 			msg("she stole %s!", inv_name(steal, TRUE));
 			discard(steal);
 		    }
