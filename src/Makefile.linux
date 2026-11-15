@@ -1,5 +1,7 @@
 #
-# Makefile for building rogue 5.3 with gcc or clang on Linux
+# Makefile for building rogue 5.3 with gcc or clang on Linux, and on
+# FreeBSD, NetBSD and OpenBSD with GNU make, which they call gmake:
+# 'gmake -f Makefile.linux' there.
 #
 # CFLAGS may be replaced, with a distribution's own flags for one.
 # REQUIRED comes after it, so that nothing in CFLAGS undoes it, and
@@ -56,6 +58,10 @@
 #   -Wno-error=incompatible-function-pointer-types
 #	Signal handlers are functions with no declared type, which
 #	makes them int and not void.  clang makes that an error too.
+#   -Wno-error=incompatible-pointer-types
+#	options.c keeps a pointer to each option as a pointer to int,
+#	and hands one to get_bool(), which takes a pointer to bool.
+#	clang 22 makes that an error as well.
 #
 # The game is linked with these wherever the linker takes them:
 #
@@ -101,7 +107,8 @@ REQUIRED= -std=gnu89 -w -fno-common -fsigned-char -fwrapv \
 accepts= $(shell $(CC) -Werror $(1) -E -x c /dev/null >/dev/null 2>&1 \
 	&& echo $(1))
 ACCEPTED:= $(call accepts,-Wno-error=return-type) \
-	$(call accepts,-Wno-error=incompatible-function-pointer-types)
+	$(call accepts,-Wno-error=incompatible-function-pointer-types) \
+	$(call accepts,-Wno-error=incompatible-pointer-types)
 links=	$(shell echo 'int main(void) { return 0; }' | $(CC) $(1) -x c \
 	-o rg.probe.$$$$ - >/dev/null 2>&1 && echo $(1); rm -f rg.probe.$$$$)
 RELRO=	-Wl,-z,relro,-z,now
