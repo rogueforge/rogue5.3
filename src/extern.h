@@ -10,6 +10,7 @@
  */
 
 #include <stdarg.h>
+#include <time.h>
 
 #define MAXSTR		80	/* maximum length of strings */
 #define MAXLINES	32	/* maximum number of screen lines used */
@@ -56,4 +57,4 @@ int	auto_save(), come_down(), doctor(), endit(), land(), leave(),
 int	checkout();
 #endif
 
-long	lseek(), time();
+long	lseek();
