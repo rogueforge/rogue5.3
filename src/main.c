@@ -355,6 +355,7 @@ shell()
 	sleep(1);
     if (pid == 0)
     {
+	close(Fd);
 #ifdef SIGXFSZ
 	signal(SIGXFSZ, SIG_DFL);
 #endif
