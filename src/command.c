@@ -175,7 +175,7 @@ over:
 		    }
 		    Delta.y += Hero.y;
 		    Delta.x += Hero.x;
-		    if (((mp = moat(Delta.y, Delta.x)) == NULL
+		    if ((Delta.x < 0 || (mp = moat(Delta.y, Delta.x)) == NULL
 			|| (!see_monst(mp)) && !on(Player, SEEMONST)))
 		    {
 			if (!Terse)
