@@ -23,6 +23,7 @@ init_player()
      */
     obj = new_item();
     obj->o_type = FOOD;
+    obj->o_damage = obj->o_hurldmg = "0x0";
     obj->o_count = 1;
     add_pack(obj, TRUE);
     /*
@@ -31,6 +32,7 @@ init_player()
     obj = new_item();
     obj->o_type = ARMOR;
     obj->o_which = RING_MAIL;
+    obj->o_damage = obj->o_hurldmg = "0x0";
     obj->o_arm = A_class[RING_MAIL] - 1;
     obj->o_flags |= ISKNOW;
     obj->o_count = 1;

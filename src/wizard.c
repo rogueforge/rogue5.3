@@ -121,6 +121,7 @@ create_obj()
     register char ch, bless;
 
     obj = new_item();
+    obj->o_damage = obj->o_hurldmg = "0x0";
     msg("type of item: ");
     obj->o_type = readchar();
     Mpos = 0;

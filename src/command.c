@@ -345,6 +345,7 @@ over:
 			    obj = new_item();
 			    obj->o_type = ARMOR;
 			    obj->o_which = PLATE_MAIL;
+			    obj->o_damage = obj->o_hurldmg = "0x0";
 			    obj->o_arm = -5;
 			    obj->o_flags |= ISKNOW;
 			    obj->o_count = 1;
