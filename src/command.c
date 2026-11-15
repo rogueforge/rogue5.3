@@ -244,12 +244,12 @@ over:
 		    if (get_dir()) {
 			Delta.y += Hero.y;
 			Delta.x += Hero.x;
-			fp = &flat(Delta.y, Delta.x);
-			if (chat(Delta.y, Delta.x) != TRAP)
+			if (Delta.x < 0 || chat(Delta.y, Delta.x) != TRAP)
 			    msg("no trap there");
 			else if (on(Player, ISHALU))
 			    msg(Tr_name[rnd(NTRAPS)]);
 			else {
+			    fp = &flat(Delta.y, Delta.x);
 			    msg(Tr_name[*fp & F_TMASK]);
 			    *fp |= F_SEEN;
 			}
