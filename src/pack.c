@@ -54,6 +54,7 @@ bool silent;
 	    detach(Lvl_obj, obj);
 	    mvaddch(Hero.y, Hero.x, floor_ch());
 	    chat(Hero.y, Hero.x) = (Proom->r_flags & ISGONE) ? PASSAGE : FLOOR;
+	    update_mdest(obj);
 	    discard(obj);
 	    msg("the scroll turns to dust as you pick it up");
 	    return;
