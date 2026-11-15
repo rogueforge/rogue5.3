@@ -134,7 +134,7 @@ int sig;
 	signal(i, SIG_IGN);
     if (rg_playing())		/* a file being played back is cut short */
 	rg_refuse("Sorry, saved game was not played back.");
-    if (sig != 0)		/* only the end of the input saves */
+    if (sig != 0 || Pstats.s_hpt <= 0)	/* only the end of the input saves */
 	File_name[0] = '\0';
     if (stat(File_name, &Sbuf) >= 0 && (Sbuf.st_mode & S_IFMT) == S_IFREG)
 	unlink(File_name);
