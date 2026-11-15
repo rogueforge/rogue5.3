@@ -14,9 +14,11 @@
 
 #define	NUM_OPTS	(sizeof optlist / sizeof (OPTION))
 
+#ifdef notdef
 #ifndef erasechar
 #define	erasechar()	_tty.sg_erase
 #define	killchar()	_tty.sg_kill
+#endif
 #endif
 
 /*
