@@ -475,6 +475,7 @@ help()
 {
     register struct h_list *strp;
     register char helpch;
+    register char *sp, *dp;
     register int numprint, cnt;
 
     msg("character you want help for (* for all): ");
@@ -491,7 +492,17 @@ help()
 	    if (strp->h_ch == helpch)
 	    {
 		Lower_msg = TRUE;
-		msg("%s%s", unctrl(strp->h_ch), strp->h_desc);
+		strcpy(Prbuf, unctrl(strp->h_ch));
+		dp = &Prbuf[strlen(Prbuf)];
+		for (sp = strp->h_desc; *sp != '\0'; sp++)
+		    if (*sp != '\t')
+			*dp++ = *sp;
+		    else
+			do
+			    *dp++ = ' ';
+			while ((dp - Prbuf) % 8 != 0);
+		*dp = '\0';
+		msg("%s", Prbuf);
 		Lower_msg = FALSE;
 		return;
 	    }

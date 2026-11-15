@@ -65,13 +65,17 @@ addmsg(char *fmt, ...)
 endmsg()
 {
     register char ch;
+    register char *sp;
 
+    for (sp = Msgbuf; *sp != '\0'; sp++)
+	if (*sp < ' ' || *sp > '~')
+	    *sp = '?';
     if (Save_msg)
 	strcpy(Huh, Msgbuf);
     if (Mpos)
     {
 	look(FALSE);
-	mvaddstr(0, Mpos, "--More--");
+	mvaddstr(0, Mpos > COLS - 8 ? COLS - 8 : Mpos, "--More--");
 	refresh();
 	if (!Msg_esc)
 	    wait_for(' ');
