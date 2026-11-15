@@ -9,6 +9,22 @@
 #include "rogue.h"
 
 /*
+ * update_mdest:
+ *	Called after picking up an object, before discarding it.
+ *	If this was the object of something's desire, that monster will
+ *	get mad and run at the hero
+ */
+update_mdest(obj)
+register THING *obj;
+{
+    register THING *mp;
+
+    for (mp = Mlist; mp != NULL; mp = next(mp))
+	if (mp->t_dest == &obj->o_pos)
+	    mp->t_dest = &Hero;
+}
+
+/*
  * add_pack:
  *	Pick up an object and add it to the pack.  If the argument is
  *	non-null use it as the linked_list pointer instead of gettting
@@ -73,6 +89,7 @@ bool silent;
 			    return;
 			op->o_count++;
 dump_it:
+			update_mdest(obj);
 			discard(obj);
 			obj = op;
 			lp = NULL;
@@ -129,9 +146,7 @@ out:
      * If this was the object of something's desire, that monster will
      * get mad and run at the hero.
      */
-    for (op = Mlist; op != NULL; op = next(op))
-	if (op->t_dest = &obj->o_pos)
-	    op->t_dest = &Hero;
+    update_mdest(obj);
 
     if (obj->o_type == AMULET)
 	Amulet = TRUE;
@@ -302,6 +317,7 @@ char ch;
 		    return;
 		money(obj->o_goldval);
 		detach(Lvl_obj, obj);
+		update_mdest(obj);
 		discard(obj);
 		Proom->r_goldval = 0;
 		break;
