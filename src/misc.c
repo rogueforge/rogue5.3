@@ -461,7 +461,7 @@ get_dir()
 		gotit = FALSE;
 	}
     } until (gotit);
-    if (isupper(Dir_ch))
+    if (isupper((unsigned char) Dir_ch))
 	Dir_ch = tolower(Dir_ch);
     if (on(Player, ISHUH) && rnd(5) == 0)
 	do
