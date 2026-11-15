@@ -351,12 +351,17 @@ bad:
  * ucount:
  *	Count number of users on the system
  */
+#ifdef UTMP
 #include <utmp.h>
 
 struct utmp buf;
+#else
+#include <utmpx.h>
+#endif
 
 ucount()
 {
+#ifdef UTMP
     register struct utmp *up;
     register FILE *utmp;
     register int count;
@@ -372,6 +377,18 @@ ucount()
 	    count++;
     fclose(utmp);
     return count;
+#else
+    register struct utmpx *up;	/* the system's own way through them now */
+    register int count;
+
+    count = 0;
+    setutxent();
+    while ((up = getutxent()) != NULL)
+	if (up->ut_type == USER_PROCESS)
+	    count++;
+    endutxent();
+    return count;
+#endif
 }
 #endif
 
