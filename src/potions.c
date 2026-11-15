@@ -16,7 +16,7 @@ typedef struct
     char *pa_high, *pa_straight;
 } PACT;
 
-static PACT P_actions[] =
+static const PACT P_actions[] =
 {
 	{ ISHUH,	unconfuse,	HUHDURATION,	/* P_CONFUSE */
 		"what a tripy feeling!",
@@ -343,7 +343,7 @@ do_pot(type, knowit)
 int type;
 bool knowit;
 {
-    register PACT *pp;
+    register const PACT *pp;
     register int t;
 
     pp = &P_actions[type];

@@ -4,6 +4,10 @@
  * @(#)rogue.h	X.XX (Berkeley) XX/XX/XX
  */
 
+#define malloc	rg_alloc
+#define calloc	rg_calloc
+#define free	rg_free
+
 #include "extern.h"
 
 /*

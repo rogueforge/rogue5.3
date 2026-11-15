@@ -32,7 +32,7 @@ typedef struct optstruct	OPTION;
 int	put_bool(), get_bool(), put_str(), get_str(), put_inv_t(),
 	get_inv_t(), get_sf();
 
-OPTION	optlist[] = {
+const OPTION	optlist[] = {
     {"terse",	 "Terse output",
 		(int *) &Terse,		put_bool,	get_bool	},
     {"flush",	 "Flush typeahead during battle",
@@ -61,7 +61,7 @@ OPTION	optlist[] = {
  */
 option()
 {
-    register OPTION *op;
+    register const OPTION *op;
     register int retval;
 
     wclear(Hw);
@@ -112,7 +112,7 @@ option()
  *	Print out the option name prompt
  */
 pr_optname(op)
-register OPTION *op;
+register const OPTION *op;
 {
     wprintw(Hw, "%s (\"%s\"): ", op->o_prompt, op->o_name);
 }
@@ -383,7 +383,7 @@ parse_opts(str)
 register char *str;
 {
     register char *sp;
-    register OPTION *op;
+    register const OPTION *op;
     register int len;
     register char **i;
     register char *start;

@@ -704,7 +704,8 @@ norm:
     {
 	if (*guess != NULL)
 	    free(*guess);
-	*guess = malloc((unsigned int) strlen(Prbuf) + 1);
+	*guess = malloc((unsigned int) (strlen(Prbuf) < sizeof (THING)
+	    ? sizeof (THING) : strlen(Prbuf) + 1));
 	strcpy(*guess, Prbuf);
     }
 }

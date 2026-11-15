@@ -518,7 +518,8 @@ register struct obj_info *info;
 	{
 	    if (info->oi_guess != NULL)
 		free(info->oi_guess);
-	    info->oi_guess = malloc((unsigned int) strlen(Prbuf) + 1);
+	    info->oi_guess = malloc((unsigned int) (strlen(Prbuf)
+		< sizeof (THING) ? sizeof (THING) : strlen(Prbuf) + 1));
 	    strcpy(info->oi_guess, Prbuf);
 	}
     }
