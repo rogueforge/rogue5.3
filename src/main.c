@@ -82,11 +82,16 @@ char **envp;
 	else
 	    strucpy(Whoami, pw->pw_name, strlen(pw->pw_name));
 
-#ifdef MASTER
-    if (Wizard && getenv("SEED") != NULL)
-	Dnum = atoi(getenv("SEED"));
+    env = getenv("SEED");
+
+    if (env)
+	Seed = atoi(env);
     else
-#endif
+	Seed = 0;
+
+    if (Seed > 0)
+	Dnum = Seed;
+    else
 	Dnum = lowtime + getpid();
     Seed = Dnum;
 
@@ -121,10 +126,12 @@ char **envp;
 	    my_exit(1);
     lowtime = (int) time(NULL);
 #ifdef MASTER
-    if (Wizard)
+    if (Wizard || env)
+#else
+    if (env)
+#endif
 	printf("Hello %s, welcome to dungeon #%ld", Whoami, Dnum);
     else
-#endif
 	printf("Hello %s, just a moment while I dig the dungeon...", Whoami);
     fflush(stdout);
 
