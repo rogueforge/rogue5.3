@@ -437,6 +437,8 @@ search()
 	{
 	    if (y == Hero.y && x == Hero.x)
 		continue;
+	    if (x < 0 || x >= NUMCOLS)
+		continue;
 	    fp = &flat(y, x);
 	    if (!(*fp & F_REAL))
 		switch (chat(y, x))
