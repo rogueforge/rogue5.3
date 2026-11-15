@@ -9,6 +9,7 @@
 #include <sys/stat.h>
 #include <errno.h>
 #include <signal.h>
+#include <term.h>
 
 #include "rogue.h"
 #define NSIG 32
@@ -131,13 +132,11 @@ int sig;
 save_file(savef)
 register FILE *savef;
 {
-    int _putchar(), creat();
-
     mvcur(0, COLS - 1, LINES - 1, 0);
-    if (!CE)
+    if (tigetstr("el") == NULL)
 	putchar('\n');
     else
-	tputs(CE, 0, _putchar);
+	putp(tigetstr("el"));
     endwin();
 #ifdef TIOCGLTC
     Ltc.t_dsuspc = Orig_dsusp;
