@@ -480,7 +480,7 @@ extern unsigned int	numscores;
 
 extern long	Dnum, E_levels[], Seed;
 
-extern WINDOW	*Hw;
+extern WINDOW	*Hw, *Kw;
 
 extern coord	Delta, Oldpos, Stairs;
 

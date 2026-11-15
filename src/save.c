@@ -42,7 +42,7 @@ over:
 	for (;;)
 	{
 	    msg("save file (%s)? ", File_name);
-	    c = getchar();
+	    c = readchar();
 	    Mpos = 0;
 	    if (c == ESCAPE)
 	    {
