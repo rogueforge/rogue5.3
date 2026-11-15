@@ -116,7 +116,7 @@ va_list args;
     /*
      * Do the printf into buf
      */
-    vsprintf(buf, fmt, args);
+    vsnprintf(buf, sizeof buf, fmt, args);
     if (strlen(buf) + Newpos < MAXMSG)
     {
 	strcat(Msgbuf, buf);
