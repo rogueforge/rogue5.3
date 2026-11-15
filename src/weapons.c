@@ -266,7 +266,7 @@ register coord *pos, *newpos;
 	     * put the object there, set it in the level list
 	     * and re-draw the room if he can see it
 	     */
-	    if (y == Hero.y && x == Hero.x)
+	    if (y < 0 || x < 0 || y == Hero.y && x == Hero.x)
 		continue;
 	    if (((ch = chat(y, x)) == FLOOR || ch == PASSAGE)
 			&& rnd(++cnt) == 0)
