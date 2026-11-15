@@ -9,6 +9,8 @@
  * places in the program.
  */
 
+#include <stdarg.h>
+
 #define MAXSTR		80	/* maximum length of strings */
 #define MAXLINES	32	/* maximum number of screen lines used */
 #define MAXCOLS		80	/* maximum number of screen columns used */
@@ -43,6 +45,8 @@ char	*brk(), *charge_str(), *choose_str(), *ctime(), *getenv(),
 	*inv_name(), *killname(), *malloc(), *nothing(), *nullstr(),
 	*num(), *pick_color(), *ring_num(), *sbrk(), *set_mname(),
 	*sprintf(), *strcat(), *strcpy(), *type_name(), *vowelstr();
+
+int	msg(char *fmt, ...), addmsg(char *fmt, ...);
 
 int	auto_save(), come_down(), doctor(), endit(), land(), leave(),
 	nohaste(), quit(), rollwand(), runners(), sight(), stomach(),
