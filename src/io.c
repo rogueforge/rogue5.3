@@ -198,6 +198,7 @@ register char ch;
 status()
 {
     register int oy, ox, temp;
+    char buf[2*MAXSTR];
     static int hpwidth = 0;
     static int s_hungry;
     static int s_lvl;
@@ -255,10 +256,11 @@ status()
     else
     {
 	move(STATLINE, 0);
-	printw("Level: %d  Gold: %-5d  Hp: %*d(%*d)  Str: %2d(%d)  Arm: %-2d  Exp: %d/%ld  %s",
+	sprintf(buf, "Level: %d  Gold: %-5d  Hp: %*d(%*d)  Str: %2d(%d)  Arm: %-2d  Exp: %d/%ld  %s",
 	    Level, Purse, hpwidth, Pstats.s_hpt, hpwidth, Max_hp, Pstats.s_str,
 	    Max_stats.s_str, 10 - s_arm, Pstats.s_lvl, Pstats.s_exp,
 	    state_name[Hungry_state]);
+	printw("%.*s", COLS, buf);
     }
 
     clrtoeol();
