@@ -12,6 +12,7 @@
 #include <sys/time.h>
 #include <pwd.h>
 #include <ctype.h>
+#include <term.h>
 #include "rogue.h"
 
 #include <fcntl.h>
@@ -180,8 +181,8 @@ char monst;
     for (scp = top_ten; scp < endp; scp++)
     {
 	if (scp->sc_score) {
-	    if (sc2 == scp && SO)
-		_puts(SO);
+	    if (sc2 == scp && tigetstr("smso") != NULL)
+		putp(tigetstr("smso"));
 	    printf("%d\t%d\t%s: %s on level %d", (int) (scp - top_ten) + 1,
 		scp->sc_score, scp->sc_name, reason[scp->sc_flags],
 		scp->sc_level);
@@ -219,8 +220,8 @@ char monst;
 	    else
 #endif
 		printf(".\n");
-	    if (sc2 == scp && SE)
-		_puts(SE);
+	    if (sc2 == scp && tigetstr("rmso") != NULL)
+		putp(tigetstr("rmso"));
 	}
 	else
 	    break;
