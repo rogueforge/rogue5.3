@@ -156,6 +156,7 @@ readchar()
     return c;
 }
 
+#ifdef notdef
 /*
  * unctrl:
  *	Print a readable version of a certain character
@@ -168,6 +169,7 @@ register char ch;
 
     return _unctrl[ch&0177];
 }
+#endif
 
 /*
  * status:

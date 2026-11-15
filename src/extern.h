@@ -23,8 +23,6 @@
 #endif
 #define CTRL(c)		(c & 037)
 
-#undef unctrl
-
 /*
  * Now all the global variables
  */
