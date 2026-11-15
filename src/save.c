@@ -542,7 +542,7 @@ rd_score(top_ten, fd)
 SCORE *top_ten;
 int fd;
 {
-    encread((char *) top_ten, numscores * sizeof (SCORE), fd);
+    return encread((char *) top_ten, numscores * sizeof (SCORE), fd);
 }
 
 /*

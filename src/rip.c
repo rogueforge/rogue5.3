@@ -128,7 +128,13 @@ char monst;
 #endif
     if (!Noscore)
 	hold_sc();
-    rd_score(top_ten, Fd);
+    i = rd_score(top_ten, Fd);
+    for (scp = sc2 = top_ten; scp < endp; scp++)
+	if ((char *) (scp + 1) - (char *) top_ten <= i && scp->sc_score != 0
+	    && scp->sc_flags <= 3)
+		*sc2++ = *scp;
+    while (sc2 < endp)
+	sc2++->sc_score = 0;
     /*
      * Insert her in list if need be
      */
