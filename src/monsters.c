@@ -114,11 +114,17 @@ wanderer()
     register struct room *rp;
     register THING *tp;
     static coord cp;
+    register int cnt = 0;
 
     tp = new_item();
     do
     {
-	find_floor((struct room *) NULL, &cp, FALSE, TRUE);
+	if (cnt++ >= 500
+	    || !find_floor((struct room *) NULL, &cp, 500, TRUE))
+	{
+	    discard(tp);
+	    return;
+	}
     } while (roomin(&cp) == Proom);
     new_monster(tp, randmonster(TRUE), &cp);
     if (on(Player, SEEMONST))
