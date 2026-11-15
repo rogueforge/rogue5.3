@@ -357,6 +357,10 @@ char **envp;
 	return FALSE;
     }
     Fd = ofd;
+#ifdef MASTER
+    if ((Wizard = owiz) != FALSE)
+	Noscore = TRUE;
+#endif
     /*
      * we do not close the file so that we will have a hold of the
      * inode for as long as possible
