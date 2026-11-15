@@ -319,7 +319,7 @@ shell()
     move(LINES-1, 0);
     refresh();
     endwin();
-#ifdef SIGTSTP
+#ifdef TIOCGLTC
     Ltc.t_dsuspc = Orig_dsusp;
     ioctl(1, TIOCSLTC, &Ltc);
 #endif
@@ -356,7 +356,7 @@ shell()
 	fflush(stdout);
 	noecho();
 	crmode();
-#ifdef SIGTSTP
+#ifdef TIOCGLTC
 	Ltc.t_dsuspc = Ltc.t_suspc;
 	ioctl(1, TIOCSLTC, &Ltc);
 #endif
