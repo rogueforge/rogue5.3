@@ -455,6 +455,7 @@ register coord *cp;
 			    standend();
 			    break;
 			}
+			pp = INDEX(y,x);
 			addch(pp->p_ch == DOOR ? DOOR : floor);
 		    }
 	    }
