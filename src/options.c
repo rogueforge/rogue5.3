@@ -214,7 +214,7 @@ WINDOW *win;
     bool was_sf;
 
     was_sf = See_floor;
-    get_bool(bp, win);
+    get_bool((bool *) bp, win);
     if (was_sf != See_floor)
     {
 	if (!See_floor) {
