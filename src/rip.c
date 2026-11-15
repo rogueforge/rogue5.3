@@ -17,6 +17,8 @@
 
 #include <fcntl.h>
 
+static int sc_lock = -1;		/* the scores are locked: 1, or cannot be: 0 */
+
 static char *Rip[] = {
 "                       __________\n",
 "                      /          \\\n",
@@ -53,9 +55,7 @@ char monst;
 #ifdef MASTER
     int prflags = 0;
 #endif
-    int (*fp)();
     int uid;
-    struct rlimit lim;
     static char *reason[] = {
 	"killed",
 	"quit",
@@ -127,7 +127,7 @@ char monst;
 	    prflags = 2;
 #endif
     if (!Noscore)
-	hold_sc();
+	sc_lock = lock_sc();
     i = rd_score(top_ten, Fd);
     for (scp = sc2 = top_ten; scp < endp; scp++)
 	if ((char *) (scp + 1) - (char *) top_ten <= i && scp->sc_score != 0
@@ -179,6 +179,10 @@ char monst;
 	    sc2 = scp;
 	}
     }
+#ifdef MASTER
+    if (prflags != 2)
+#endif
+	put_scores(top_ten, outf, sc2 != NULL);
     /*
      * Print the list
      */
@@ -238,23 +242,40 @@ char monst;
 	else
 	    break;
     }
+#ifdef MASTER
+    if (prflags == 2)
+	put_scores(top_ten, outf, sc2 != NULL);
+#endif
+}
+
+/*
+ * put_scores:
+ *	Update the list file: write the table back over the score file,
+ *	with the file locked, and close it.
+ */
+put_scores(top_ten, outf, changed)
+SCORE *top_ten;
+FILE *outf;
+int changed;
+{
+    register int (*fp)();
+    struct rlimit lim;
+
     fseek(outf, 0L, 0);
-    /*
-     * Update the list file
-     */
     if (getrlimit(RLIMIT_FSIZE, &lim) == 0
 	&& lim.rlim_cur < numscores * sizeof (SCORE))
-	    sc2 = NULL;
-    if (sc2 != NULL)
+	    changed = FALSE;
+    if (sc_lock < 0 && changed)
+	sc_lock = lock_sc();
+    if (!changed && sc_lock > 0)
+	unlock_sc();
+    if (changed && sc_lock > 0)
     {
-	if (lock_sc())
-	{
-	    fp = signal(SIGINT, SIG_IGN);
-	    wr_score(top_ten, outf);
-	    fflush(outf);
-	    unlock_sc();
-	    signal(SIGINT, fp);
-	}
+	fp = signal(SIGINT, SIG_IGN);
+	wr_score(top_ten, outf);
+	fflush(outf);
+	unlock_sc();
+	signal(SIGINT, fp);
     }
     fclose(outf);
 }
