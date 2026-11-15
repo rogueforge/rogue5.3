@@ -18,6 +18,7 @@
 #define	NUMTHINGS	7	/* number of types of things */
 #define MAXPASS		13	/* upper limit on number of passages */
 #define NUMLINES	24
+#define SCRLINES	25	/* most lines of a screen that are used */
 #define NUMCOLS		80
 #define STATLINE	(NUMLINES - 1)
 #define BORE_LEVEL	50
