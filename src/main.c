@@ -11,6 +11,7 @@
 #include <errno.h>
 #include <sys/wait.h>
 #include <pwd.h>
+#include <term.h>
 #include "rogue.h"
 
 /*
@@ -229,7 +230,7 @@ playit()
 	Jump = TRUE;
 	See_floor = FALSE;
     }
-    if (!CE)
+    if (tigetstr("el") == NULL)
 	Inv_type = INV_CLEAR;
 
     /*

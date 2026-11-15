@@ -7,6 +7,7 @@
 
 #include <curses.h>
 #include <ctype.h>
+#include <term.h>
 #include "rogue.h"
 
 /*
@@ -503,7 +504,7 @@ char *arg;
 		wrefresh(tw);
 		wait_for(' ');
 
-		if (CE)
+		if (tigetstr("el") != NULL)
 		{
 		    werase(tw);
 		    leaveok(tw, TRUE);
