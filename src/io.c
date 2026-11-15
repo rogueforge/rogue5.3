@@ -264,4 +264,5 @@ char *message;
     wrefresh(win);
     wait_for(' ');
     clearok(curscr, TRUE);
+    touchwin(stdscr);
 }
