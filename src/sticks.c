@@ -98,7 +98,7 @@ do_zap()
 	case WS_CANCEL:
 	    y = Hero.y;
 	    x = Hero.x;
-	    while (step_ok(winat(y, x)))
+	    while (moat(y, x) == NULL && step_ok(winat(y, x)))
 	    {
 		y += Delta.y;
 		x += Delta.x;
@@ -201,7 +201,7 @@ do_zap()
 	case WS_SLOW_M:
 	    y = Hero.y;
 	    x = Hero.x;
-	    while (step_ok(winat(y, x)))
+	    while (moat(y, x) == NULL && step_ok(winat(y, x)))
 	    {
 		y += Delta.y;
 		x += Delta.x;
