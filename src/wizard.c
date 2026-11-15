@@ -235,7 +235,8 @@ passwd()
     Mpos = 0;
     sp = buf;
     while ((c = getchar()) != '\n' && c != '\r' && c != ESCAPE)
-	*sp++ = c;
+	if (sp < &buf[MAXSTR - 1])
+	    *sp++ = c;
     if (sp == buf)
 	return FALSE;
     *sp = '\0';
