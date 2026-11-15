@@ -103,10 +103,12 @@ gotfile:
 		    msg("Please answer Y or N");
 	    }
 	    msg("file name: %s", buf);
-	    unlink(File_name);
+	    if ((Sbuf.st_mode & S_IFMT) == S_IFREG)
+		unlink(buf);
 	}
 	strcpy(File_name, buf);
-	if ((savef = fopen(File_name, "w")) == NULL)
+	c = open(File_name, O_WRONLY|O_CREAT|O_EXCL, 0400);
+	if ((savef = c < 0 ? NULL : fdopen(c, "w")) == NULL)
 	    msg(strerror(errno));
     } while (savef == NULL);
 
@@ -131,8 +133,11 @@ int sig;
 	rg_refuse("Sorry, saved game was not played back.");
     if (sig != 0)		/* only the end of the input saves */
 	File_name[0] = '\0';
-    if (File_name[0] != '\0' && ((savef = fopen(File_name, "w")) != NULL ||
-	(unlink(File_name) >= 0 && (savef = fopen(File_name, "w")) != NULL)))
+    if (stat(File_name, &Sbuf) >= 0 && (Sbuf.st_mode & S_IFMT) == S_IFREG)
+	unlink(File_name);
+    if (File_name[0] != '\0'
+	&& (i = open(File_name, O_WRONLY|O_CREAT|O_EXCL, 0400)) >= 0
+	&& (savef = fdopen(i, "w")) != NULL)
 	    save_file(savef);
     endwin();
     exit(rg_fresh() ? 1 : 0);
