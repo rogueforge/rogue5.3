@@ -12,6 +12,7 @@
 #include <stdarg.h>
 #include <time.h>
 #include <unistd.h>
+#include <limits.h>
 
 #define MAXSTR		80	/* maximum length of strings */
 #define MAXLINES	32	/* maximum number of screen lines used */

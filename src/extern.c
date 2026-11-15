@@ -45,7 +45,7 @@ bool Pack_used[26] = {			/* Is the character used in the pack? */
 };
 
 char Dir_ch;				/* Direction from last get_dir() call */
-char File_name[MAXSTR];			/* Save file name */
+char File_name[PATH_MAX];		/* Save file name */
 char Huh[MAXSTR];			/* The last message printed */
 char *P_colors[MAXPOTIONS];		/* Colors of the potions */
 char Prbuf[2*MAXSTR];			/* Buffer for sprintfs */
@@ -61,7 +61,7 @@ char Orig_dsusp;			/* Original dsusp char */
 #endif
 char Fruit[MAXSTR] =			/* Favorite fruit */
 	{ 's', 'l', 'i', 'm', 'e', '-', 'm', 'o', 'l', 'd', '\0' };
-char Home[MAXSTR] = { '\0' };		/* User's home directory */
+char Home[PATH_MAX] = { '\0' };		/* User's home directory */
 char *Inv_t_name[] = {
     "Overwrite",
     "Slow",

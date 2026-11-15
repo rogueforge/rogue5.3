@@ -32,7 +32,7 @@ save_it()
 {
     register FILE *savef;
     register int c;
-    char buf[MAXSTR];
+    char buf[PATH_MAX];
 
     /*
      * get file name
@@ -187,7 +187,7 @@ char **envp;
     register int (*savesig)();
     char fb;
     extern char **environ;
-    char buf[MAXSTR], name[MAXSTR];
+    char buf[MAXSTR], name[PATH_MAX];
     STAT sbuf2;
 
     if (strcmp(file, "-r") == 0)
@@ -262,7 +262,8 @@ char **envp;
 #endif
 
     environ = envp;
-    strcpy(File_name, file);
+    strncpy(File_name, file, PATH_MAX - 1);
+    File_name[PATH_MAX - 1] = '\0';
     srand(getpid());
     return rg_play(File_name, inf, sbuf2.st_mtime);
 }

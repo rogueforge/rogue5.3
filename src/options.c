@@ -290,7 +290,7 @@ WINDOW *win;
     *sp = '\0';
     if (sp > buf)	/* only change option if something has been typed */
 	if (opt == File_name && buf[0] == '~'	/* in the home directory */
-	    && strlen(Home) + strlen(buf) < MAXSTR)
+	    && strlen(Home) + strlen(buf) < PATH_MAX)
 	{
 	    strcpy(Prbuf, buf[1] == '/' ? buf + 2 : buf + 1);
 	    strcpy(opt, Home);
@@ -421,7 +421,7 @@ register char *str;
 		     */
 		    for (str = sp + 1; *str == '='; str++)
 			continue;
-		    if (*str == '~')
+		    if (*str == '~' && op->o_opt == (int *) File_name)
 		    {
 			strcpy((char *) op->o_opt, Home);	  /* NOSTRICT */
 			start = (char *) op->o_opt + strlen(Home);/* NOSTRICT */
