@@ -116,7 +116,7 @@ read_scroll()
 		    /*
 		     * Or anything else nasty
 		     */
-		    else if (step_ok(ch = winat(y, x)))
+		    else if (moat(y, x) == NULL && step_ok(ch = winat(y, x)))
 			if (ch == SCROLL
 			    && find_obj(y, x)->o_which == S_SCARE)
 				continue;
