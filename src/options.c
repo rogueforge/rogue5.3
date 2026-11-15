@@ -258,7 +258,7 @@ WINDOW *win;
     {
 	if (c == -1)
 	    continue;
-	else if (c == erasechar())	/* process erase character */
+	else if (c == erasechar() || c == '\b' || c == 0177)	/* erase */
 	{
 	    if (sp > buf)
 	    {
@@ -268,7 +268,7 @@ WINDOW *win;
 	    }
 	    continue;
 	}
-	else if (c == killchar())	/* process kill character */
+	else if (c == killchar() || c == CTRL('U'))	/* kill the line */
 	{
 	    sp = buf;
 	    wmove(win, oy, ox);
@@ -278,13 +278,6 @@ WINDOW *win;
 	{
 	    if (c == '-' && win != stdscr)
 		break;
-	    else if (c == '~')
-	    {
-		strcpy(buf, Home);
-		waddstr(win, Home);
-		sp += strlen(Home);
-		continue;
-	    }
 	}
 	if (sp >= &buf[MAXINP] || !(isprint((unsigned char) c) || c == ' '))
 	    putchar(CTRL('G'));
@@ -296,7 +289,15 @@ WINDOW *win;
     }
     *sp = '\0';
     if (sp > buf)	/* only change option if something has been typed */
-	strucpy(opt, buf, strlen(buf));
+	if (opt == File_name && buf[0] == '~'	/* in the home directory */
+	    && strlen(Home) + strlen(buf) < MAXSTR)
+	{
+	    strcpy(Prbuf, buf[1] == '/' ? buf + 2 : buf + 1);
+	    strcpy(opt, Home);
+	    strcat(opt, Prbuf);
+	}
+	else
+	    strucpy(opt, buf, strlen(buf));
     mvwprintw(win, oy, ox, "%s\n", opt);
     wrefresh(win);
     if (win == stdscr)

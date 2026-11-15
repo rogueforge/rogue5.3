@@ -66,6 +66,7 @@ command()
 		ch = countch;
 	    else
 	    {
+		rg_safe();
 		ch = readchar();
 		Move_on = FALSE;
 		if (Mpos != 0)		/* Erase message if its there */
@@ -263,7 +264,7 @@ over:
 		    }
 		    else
 		    {
-			if (Wizard = passwd())
+			if (Wizard = rg_passwd())
 			{
 			    Noscore = TRUE;
 			    turn_see(FALSE);

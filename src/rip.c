@@ -98,6 +98,7 @@ char monst;
     int prflags = 0;
 #endif
     int uid;
+    bool norec;
     bool locked = TRUE;
     static char *reason[] = {
 	"killed",
@@ -106,6 +107,7 @@ char monst;
 	"killed with Amulet"
     };
 
+    norec = !rg_result(amount, flags, monst);
     start_score();
 
     if (flags >= 0)
@@ -114,6 +116,12 @@ char monst;
 	 * A terminal that keeps a screen of its own for curses takes it
 	 * back at endwin(), so the last screen is read before then
 	 */
+	if (norec)
+	{
+	    move(LINES - 1, 0);
+	    clrtoeol();
+	    addstr("Sorry, no record of this game could be written.  ");
+	}
 	addstr("[Press return to continue]");
 	get_reply();
 	endwin();
@@ -448,7 +456,7 @@ total_winner()
     addstr("a great profit and are admitted to the Fighters' Guild.\n");
     mvaddstr(LINES - 1, 0, "--Press space to continue--");
     refresh();
-    wait_for(' ');
+    rg_space();
     clear();
     mvaddstr(0, 0, "   Worth  Item\n");
     oldpurse = Purse;
