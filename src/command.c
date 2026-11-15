@@ -339,8 +339,12 @@ over:
 			    init_weapon(obj, TWOSWORD);
 			    obj->o_hplus = 1;
 			    obj->o_dplus = 1;
+			    i = Inpack;
 			    add_pack(obj, TRUE);
-			    Cur_weapon = obj;
+			    if (Inpack > i)
+				Cur_weapon = obj;
+			    else
+				discard(obj);
 			    /*
 			     * And his suit of armor
 			     */
@@ -352,8 +356,12 @@ over:
 			    obj->o_flags |= ISKNOW;
 			    obj->o_count = 1;
 			    obj->o_group = 0;
-			    Cur_armor = obj;
+			    i = Inpack;
 			    add_pack(obj, TRUE);
+			    if (Inpack > i)
+				Cur_armor = obj;
+			    else
+				discard(obj);
 			}
 			when '*':
 			    pr_list();
