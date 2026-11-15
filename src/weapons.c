@@ -139,7 +139,7 @@ bool pr;
 	    Has_hit = FALSE;
 	}
 	msg("the %s vanishes as it hits the ground",
-	    Weap_info[obj->o_which].oi_name);
+	    obj->o_type == WEAPON ? Weap_info[obj->o_which].oi_name : "object");
     }
     discard(obj);
 }
