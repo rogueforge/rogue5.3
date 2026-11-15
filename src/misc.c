@@ -514,7 +514,8 @@ register struct obj_info *info;
     else if (!info->oi_guess)
     {
 	msg(Terse ? "call it: " : "what do you want to call it? ");
-	if (get_str(Prbuf, stdscr) == NORM)
+	Prbuf[0] = '\0';
+	if (get_str(Prbuf, stdscr) == NORM && Prbuf[0] != '\0')
 	{
 	    if (info->oi_guess != NULL)
 		free(info->oi_guess);
