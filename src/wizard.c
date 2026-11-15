@@ -234,7 +234,7 @@ passwd()
     msg("wizard's Password:");
     Mpos = 0;
     sp = buf;
-    while ((c = getchar()) != '\n' && c != '\r' && c != ESCAPE)
+    while ((c = readchar()) != '\n' && c != '\r' && c != ESCAPE)
 	if (sp < &buf[MAXSTR - 1])
 	    *sp++ = c;
     if (sp == buf)
