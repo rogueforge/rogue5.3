@@ -16,6 +16,7 @@
 #include "rogue.h"
 
 #include <fcntl.h>
+#include <errno.h>
 
 static char *Rip[] = {
 "                       __________\n",
@@ -33,6 +34,49 @@ static char *Rip[] = {
 "         ________)/\\\\_//(\\/(/\\)/\\//\\/|_)_______\n",
     0
 };
+
+/*
+ * get_reply:
+ *	Read a line from the terminal into Prbuf while still in curses,
+ *	showing what is typed.  The end of the input ends the line.
+ */
+static
+get_reply()
+{
+    register int n = 0;
+    int y, x;
+    char c;
+
+    for (;;)
+    {
+	refresh();
+	errno = 0;
+	if (read(0, &c, 1) != 1)
+	{
+	    if (errno == EINTR)
+		continue;
+	    break;
+	}
+	if (c == '\n' || c == '\r')
+	    break;
+	if (c == erasechar() || c == '\b' || c == 0177)
+	{
+	    if (n > 0)
+	    {
+		n--;
+		getyx(stdscr, y, x);
+		mvaddch(y, x - 1, ' ');
+		move(y, x - 1);
+	    }
+	}
+	else if (c >= ' ' && c <= '~' && n < MAXSTR - 1)
+	{
+	    Prbuf[n++] = c;
+	    addch(c);
+	}
+    }
+    Prbuf[n] = '\0';
+}
 
 /*
  * score:
@@ -66,6 +110,12 @@ char monst;
 
     if (flags >= 0)
     {
+	/*
+	 * A terminal that keeps a screen of its own for curses takes it
+	 * back at endwin(), so the last screen is read before then
+	 */
+	addstr("[Press return to continue]");
+	get_reply();
 	endwin();
 #ifdef SIGTSTP
 	signal(SIGTSTP,
@@ -106,16 +156,14 @@ char monst;
 #ifdef SIGWINCH
     signal(SIGWINCH, SIG_IGN);
 #endif
-    if (flags >= 0
 #ifdef MASTER
-	    || Wizard
-#endif
-	)
+    if (flags < 0 && Wizard)	/* a list of scores is not in curses */
     {
 	printf("[Press return to continue]");
 	fflush(stdout);
 	gets(Prbuf);
     }
+#endif
 #ifdef MASTER
     if (Wizard)
 	if (strcmp(Prbuf, "names") == 0)

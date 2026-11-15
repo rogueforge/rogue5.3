@@ -151,8 +151,8 @@ char **envp;
      */
     if (LINES < NUMLINES || COLS < NUMCOLS)
     {
-	printf("\Sorry, the screen must be at least %dx%d\n", NUMLINES, NUMCOLS);
 	endwin();
+	printf("\Sorry, the screen must be at least %dx%d\n", NUMLINES, NUMCOLS);
 	my_exit(1);
     }
 
@@ -191,9 +191,8 @@ int sig;
 fatal(s)
 char *s;
 {
-    mvaddstr(LINES - 2, 0, s);
-    refresh();
     endwin();
+    fputs(s, stdout);
     my_exit(0);
 }
 
