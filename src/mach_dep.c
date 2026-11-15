@@ -38,6 +38,8 @@
 
 static char *Lockfile = "/tmp/.fredlock";
 
+#endif
+
 #ifndef NUMSCORES
 #define NUMSCORES	10
 #define NUMNAME		"Ten"
@@ -50,8 +52,6 @@ char *Numname = NUMNAME;
 bool Allscore = TRUE;
 #else
 bool Allscore = FALSE;
-#endif
-
 #endif
 
 #ifdef CHECKTIME
