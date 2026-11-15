@@ -7,7 +7,7 @@
 #include <curses.h>
 #include <sys/types.h>
 #include <sys/stat.h>
-extern int errno;
+#include <errno.h>
 #include <signal.h>
 
 #include "rogue.h"
@@ -15,7 +15,7 @@ extern int errno;
 
 typedef struct stat STAT;
 
-extern char *sys_errlist[], version[], encstr[];
+extern char version[], encstr[], *strerror();
 
 extern bool _endwin;
 
@@ -100,7 +100,7 @@ gotfile:
 	}
 	strcpy(File_name, buf);
 	if ((savef = fopen(File_name, "w")) == NULL)
-	    msg(sys_errlist[errno]);
+	    msg(strerror(errno));
     } while (savef == NULL);
 
     save_file(savef);
