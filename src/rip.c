@@ -97,6 +97,7 @@ char monst;
 	scp->sc_uid = RN;
     }
 
+    File_name[0] = '\0';
     signal(SIGINT, SIG_DFL);
 #ifdef SIGWINCH
     signal(SIGWINCH, SIG_IGN);
@@ -252,6 +253,7 @@ char monst;
     static time_t date;
     struct tm *localtime();
 
+    File_name[0] = '\0';
     signal(SIGINT, SIG_IGN);
     Purse -= Purse / 10;
     signal(SIGINT, leave);
@@ -313,6 +315,7 @@ total_winner()
     register int worth;
     register int oldpurse;
 
+    File_name[0] = '\0';
     clear();
     standout();
     addstr("                                                               \n");
