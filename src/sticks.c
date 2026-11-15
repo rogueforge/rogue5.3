@@ -335,7 +335,7 @@ char *name;
 	pos.y += dir->y;
 	pos.x += dir->x;
 	*c1 = pos;
-	ch = winat(pos.y, pos.x);
+	ch = (pos.x < 0 ? ' ' : winat(pos.y, pos.x));
 	switch (ch)
 	{
 	    case DOOR:
