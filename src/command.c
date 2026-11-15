@@ -104,9 +104,9 @@ command()
 		 */
 		switch (ch)
 		{
-		    case CTRL(B): case CTRL(H): case CTRL(J):
-		    case CTRL(K): case CTRL(L): case CTRL(N):
-		    case CTRL(U): case CTRL(Y):
+		    case CTRL('B'): case CTRL('H'): case CTRL('J'):
+		    case CTRL('K'): case CTRL('L'): case CTRL('N'):
+		    case CTRL('U'): case CTRL('Y'):
 		    case '.': case 'b': case 'h': case 'j':
 		    case 'k': case 'l': case 'm': case 'n': case 'q':
 		    case 'r': case 's': case 't': case 'u': case 'y':
@@ -114,7 +114,7 @@ command()
 		    case 'J': case 'K': case 'L': case 'N': case 'U':
 		    case 'Y':
 #ifdef MASTER
-		    case CTRL(D): case CTRL(A):
+		    case CTRL('D'): case CTRL('A'):
 #endif
 			break;
 		    default:
@@ -146,8 +146,8 @@ over:
 		when 'U': do_run('u');
 		when 'B': do_run('b');
 		when 'N': do_run('n');
-		when CTRL(H): case CTRL(J): case CTRL(K): case CTRL(L):
-		case CTRL(Y): case CTRL(U): case CTRL(B): case CTRL(N):
+		when CTRL('H'): case CTRL('J'): case CTRL('K'): case CTRL('L'):
+		case CTRL('Y'): case CTRL('U'): case CTRL('B'): case CTRL('N'):
 		{
 		    if (!on(Player, ISBLIND))
 		    {
@@ -158,7 +158,7 @@ over:
 			ch = direction;
 		    else
 		    {
-			ch += ('A' - CTRL(A));
+			ch += ('A' - CTRL('A'));
 			direction = ch;
 		    }
 		    goto over;
@@ -224,8 +224,8 @@ over:
 		    else
 			After = FALSE;
 		when 'D': After = FALSE; discovered();
-		when CTRL(P): After = FALSE; msg(Huh);
-		when CTRL(R):
+		when CTRL('P'): After = FALSE; msg(Huh);
+		when CTRL('R'):
 		    After = FALSE;
 		    clearok(curscr,TRUE);
 		    wrefresh(curscr);
@@ -307,23 +307,23 @@ over:
 			when '|': msg("@ %d,%d", Hero.y, Hero.x);
 			when 'C': create_obj();
 			when '$': msg("Inpack = %d", Inpack);
-			when CTRL(G): inventory(Lvl_obj, 0);
-			when CTRL(W): whatis(FALSE, 0);
-			when CTRL(D): Level++; new_level();
-			when CTRL(A): Level--; new_level();
-			when CTRL(F): show_map();
-			when CTRL(T): teleport();
-			when CTRL(E): msg("food left: %d", Food_left);
-			when CTRL(C): add_pass();
-			when CTRL(X): turn_see(on(Player, SEEMONST));
-			when CTRL(~):
+			when CTRL('G'): inventory(Lvl_obj, 0);
+			when CTRL('W'): whatis(FALSE, 0);
+			when CTRL('D'): Level++; new_level();
+			when CTRL('A'): Level--; new_level();
+			when CTRL('F'): show_map();
+			when CTRL('T'): teleport();
+			when CTRL('E'): msg("food left: %d", Food_left);
+			when CTRL('C'): add_pass();
+			when CTRL('X'): turn_see(on(Player, SEEMONST));
+			when CTRL('~'):
 			{
 			    register THING *item;
 
 			    if ((item = get_item("charge", STICK)) != NULL)
 				item->o_charges = 10000;
 			}
-			when CTRL(I):
+			when CTRL('I'):
 			{
 			    register int i;
 			    register THING *obj;
