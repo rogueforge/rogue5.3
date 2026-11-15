@@ -26,7 +26,7 @@ char **envp;
     register struct passwd *pw;
     register int lowtime;
     int quit(), exit();
-    char *getpass();
+    char *getpass(), *crypt();
 
 #ifndef DUMP
     signal(SIGQUIT, exit);
@@ -47,7 +47,9 @@ char **envp;
      * Check to see if he is a wizard
      */
     if (argc >= 2 && argv[1][0] == '\0')
-	if (strcmp(PASSWD, crypt(getpass("Wizard's password: "), "mT")) == 0)
+	if ((env = getpass("Wizard's password: ")) != NULL
+	    && (env = crypt(env, "mT")) != NULL
+	    && strcmp(PASSWD, env) == 0)
 	{
 	    Wizard = TRUE;
 	    Player.t_flags |= SEEMONST;
