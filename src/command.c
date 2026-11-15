@@ -701,7 +701,7 @@ norm:
 	msg("that has already been identified");
 	return;
     }
-    if (elsewise && elsewise == op->oi_guess)
+    if (elsewise != NULL && elsewise == *guess)
     {
 	if (!Terse)
 	    addmsg("Was ");
@@ -711,7 +711,10 @@ norm:
 	msg("call it: ");
     else
 	msg("what do you want to call it? ");
-    strcpy(Prbuf, elsewise);
+    if (elsewise == NULL)
+	strcpy(Prbuf, "");
+    else
+	strcpy(Prbuf, elsewise);
     if (get_str(Prbuf, stdscr) == NORM)
     {
 	if (*guess != NULL)
