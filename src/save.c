@@ -188,11 +188,7 @@ char **envp;
     /*
      * If a process can be suspended, this code wouldn't work
      */
-#ifdef SIG_HOLD
-    signal(SIGTSTP, SIG_HOLD);
-#else
     signal(SIGTSTP, SIG_IGN);
-#endif
 #endif
 
     if ((inf = open(file, 0)) < 0)
