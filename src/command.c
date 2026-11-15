@@ -94,7 +94,8 @@ command()
 		newcount = TRUE;
 		while (isdigit((unsigned char) ch))
 		{
-		    Count = Count * 10 + (ch - '0');
+		    if (Count < 1000)
+			Count = Count * 10 + (ch - '0');
 		    ch = readchar();
 		}
 		countch = ch;
