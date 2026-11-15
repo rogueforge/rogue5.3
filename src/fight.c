@@ -138,6 +138,7 @@ register THING *mp;
     char ch;
     register int oldhp;
 
+    ch = FALSE;
     /*
      * Since this is an attack, stop running and any healing that was
      * going on at the time.
@@ -278,6 +279,7 @@ register THING *mp;
 		    if (Purse < 0)
 			Purse = 0;
 		    remove_mon(&mp->t_pos, mp, FALSE);
+		    ch = TRUE;
 		    if (Purse != lastpurse)
 			msg("your purse feels lighter");
 		}
@@ -298,7 +300,8 @@ register THING *mp;
 				steal = obj;
 		    if (steal != NULL)
 		    {
-			remove_mon(&mp->t_pos, moat(mp->t_pos.y, mp->t_pos.x), FALSE);
+			remove_mon(&mp->t_pos, mp, FALSE);
+			ch = TRUE;
 			leave_pack(steal, FALSE, FALSE);
 			msg("she stole %s!", inv_name(steal, TRUE));
 			discard(steal);
@@ -327,6 +330,7 @@ register THING *mp;
 	flush_type();
     Count = 0;
     status();
+    return (!ch);
 }
 
 /*

@@ -18,18 +18,24 @@ static coord Ch_ret;				/* Where chasing takes you */
 runners()
 {
     register THING *tp;
+    register THING *ntp;
     bool wastarget;
     static coord orig_pos;
 
-    for (tp = Mlist; tp != NULL; tp = next(tp))
+    for (tp = Mlist; tp != NULL; tp = ntp)
     {
+	ntp = next(tp);
 	if (!on(*tp, ISHELD) && on(*tp, ISRUN))
 	{
 	    orig_pos = tp->t_pos;
 	    wastarget = on(*tp, ISTARGET);
-	    move_monst(tp);
+	    if (!move_monst(tp))
+		continue;
+	    ntp = next(tp);
 	    if (on(*tp, ISFLY) && dist_cp(&Hero, &tp->t_pos) >= 3)
-		move_monst(tp);
+		if (!move_monst(tp))
+		    continue;
+	    ntp = next(tp);
 	    if (wastarget && !ce(orig_pos, tp->t_pos))
 	    {
 		tp->t_flags &= ~ISTARGET;
@@ -52,10 +58,13 @@ move_monst(tp)
 register THING *tp;
 {
     if (!on(*tp, ISSLOW) || tp->t_turn)
-	do_chase(tp);
+	if (!do_chase(tp))
+	    return FALSE;
     if (on(*tp, ISHASTE))
-	do_chase(tp);
+	if (!do_chase(tp))
+	    return FALSE;
     tp->t_turn ^= TRUE;
+    return TRUE;
 }
 
 /*
@@ -135,7 +144,7 @@ over:
 		To_death = FALSE;
 		Kamikaze = FALSE;
 	    }
-	    return;
+	    return TRUE;
 	}
     }
     /*
@@ -146,10 +155,7 @@ over:
     if (!chase(th, &this))
     {
 	if (ce(this, Hero))
-	{
-	    attack(th);
-	    return;
-	}
+	    return attack(th);
 	else if (ce(this, *th->t_dest))
 	{
 	    for (obj = Lvl_obj; obj != NULL; obj = next(obj))
@@ -169,7 +175,7 @@ over:
     else
     {
 	if (th->t_type == 'F')
-	    return;
+	    return TRUE;
     }
     if (!ce(Ch_ret, th->t_pos))
     {
@@ -198,6 +204,7 @@ over:
      */
     if (stoprun && ce(th->t_pos, *(th->t_dest)))
 	th->t_flags &= ~ISRUN;
+    return TRUE;
 }
 
 /*
