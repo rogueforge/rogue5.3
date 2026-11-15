@@ -13,7 +13,7 @@
  */
 wear()
 {
-    register THING *obj;
+    register THING *obj, *op;
     register char *sp;
 
     if ((obj = get_item("wear", ARMOR)) == NULL)
@@ -33,6 +33,10 @@ wear()
 	return;
     }
     waste_time();
+    for (op = Pack; op != NULL && op != obj; op = next(op))
+	continue;
+    if (op == NULL)
+	return;
     obj->o_flags |= ISKNOW;
     sp = inv_name(obj, TRUE);
     Cur_armor = obj;
