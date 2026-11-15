@@ -328,14 +328,17 @@ int inf;
 {
     register char *e1, *e2;
     register int temp;
-    register int read_size;
+    register int read_size, got = 0;
     char fb;
     extern char statlist[];
 
     fb = Frob;
 
-    if ((read_size = read(inf, start, size)) == 0 || read_size == -1)
-	return;
+    for (read_size = 0; read_size < size; read_size += got)
+	if ((got = read(inf, start + read_size, size - read_size)) <= 0)
+	    break;
+    if (read_size == 0)
+	return got;
 
     e1 = encstr;
     e2 = statlist;
