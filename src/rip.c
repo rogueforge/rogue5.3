@@ -410,7 +410,7 @@ bool doart;
 	'\0'
     };
 
-    if (isupper(monst))
+    if (isupper((unsigned char) monst))
     {
 	sp = Monsters[monst-'A'].m_name;
 	article = TRUE;

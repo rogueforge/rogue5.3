@@ -88,11 +88,11 @@ command()
 	     * check for prefixes
 	     */
 	    newcount = FALSE;
-	    if (isdigit(ch))
+	    if (isdigit((unsigned char) ch))
 	    {
 		Count = 0;
 		newcount = TRUE;
-		while (isdigit(ch))
+		while (isdigit((unsigned char) ch))
 		{
 		    Count = Count * 10 + (ch - '0');
 		    ch = readchar();
@@ -567,7 +567,7 @@ identify()
 	msg("");
 	return;
     }
-    if (isupper(ch))
+    if (isupper((unsigned char) ch))
 	str = Monsters[ch-'A'].m_name;
     else
     {
