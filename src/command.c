@@ -524,6 +524,7 @@ help()
     waddstr(Hw, "--Press space to continue--");
     wrefresh(Hw);
     wait_for(' ');
+    touchwin(stdscr);
     clearok(stdscr, TRUE);
     wrefresh(stdscr);
 }
