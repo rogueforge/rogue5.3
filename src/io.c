@@ -152,7 +152,7 @@ readchar()
     cnt = 0;
     while (read(0, &c, 1) <= 0)
 	if (cnt++ > 100)	/* if we are getting infinite EOFs */
-	    auto_save();	/* save the game */
+	    auto_save(0);	/* save the game */
     return c;
 }
 
