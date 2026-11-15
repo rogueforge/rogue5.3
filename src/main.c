@@ -88,6 +88,7 @@ char **envp;
 	else
 	    strucpy(Whoami, pw->pw_name, strlen(pw->pw_name));
 
+    lowtime = (int) time(NULL);
     env = getenv("SEED");
 
     if (env)
@@ -130,7 +131,6 @@ char **envp;
     if (argc == 2)
 	if (!restore(argv[1], envp))	/* Note: restore will now return */
 	    my_exit(1);
-    lowtime = (int) time(NULL);
 #ifdef MASTER
     if (Wizard || env)
 #else
