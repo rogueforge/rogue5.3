@@ -132,12 +132,17 @@ int sig;
 save_file(savef)
 register FILE *savef;
 {
+    extern int (*tstp_handler)();
+
     mvcur(0, COLS - 1, LINES - 1, 0);
     if (tigetstr("el") == NULL)
 	putchar('\n');
     else
 	putp(tigetstr("el"));
     endwin();
+#ifdef SIGTSTP
+    signal(SIGTSTP, tstp_handler == (int (*)()) SIG_IGN ? SIG_IGN : SIG_DFL);
+#endif
 #ifdef TIOCGLTC
     Ltc.t_dsuspc = Orig_dsusp;
     ioctl(1, TIOCSLTC, &Ltc);
