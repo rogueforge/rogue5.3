@@ -98,12 +98,12 @@ do_zap()
 	case WS_CANCEL:
 	    y = Hero.y;
 	    x = Hero.x;
-	    while (moat(y, x) == NULL && step_ok(winat(y, x)))
+	    while (x >= 0 && moat(y, x) == NULL && step_ok(winat(y, x)))
 	    {
 		y += Delta.y;
 		x += Delta.x;
 	    }
-	    if ((tp = moat(y, x)) != NULL)
+	    if (x >= 0 && (tp = moat(y, x)) != NULL)
 	    {
 		omonst = monster = tp->t_type;
 		if (monster == 'F')
@@ -201,12 +201,12 @@ do_zap()
 	case WS_SLOW_M:
 	    y = Hero.y;
 	    x = Hero.x;
-	    while (moat(y, x) == NULL && step_ok(winat(y, x)))
+	    while (x >= 0 && moat(y, x) == NULL && step_ok(winat(y, x)))
 	    {
 		y += Delta.y;
 		x += Delta.x;
 	    }
-	    if ((tp = moat(y, x)) != NULL)
+	    if (x >= 0 && (tp = moat(y, x)) != NULL)
 	    {
 		if (obj->o_which == WS_HASTE_M)
 		{
