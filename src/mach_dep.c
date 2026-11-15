@@ -144,7 +144,7 @@ setup()
     resizeterm(LINES, COLS);
 #endif
 
-    signal(SIGHUP, auto_save);
+    signal(SIGHUP, SIG_IGN);	/* the end of the input saves the game */
 #ifndef DUMP
     signal(SIGILL, auto_save);
     signal(SIGTRAP, auto_save);

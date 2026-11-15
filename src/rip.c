@@ -6,6 +6,7 @@
  */
 
 #include <curses.h>
+#include <errno.h>
 #include <time.h>
 #include <signal.h>
 #include <sys/types.h>
@@ -54,6 +55,7 @@ char monst;
 #endif
     int (*fp)();
     int uid;
+    bool norec;
     static char *reason[] = {
 	"killed",
 	"quit",
@@ -61,6 +63,7 @@ char monst;
 	"killed with Amulet"
     };
 
+    norec = !rg_result(amount, flags, monst);
     start_score();
 
     if (flags >= 0)
@@ -70,6 +73,8 @@ char monst;
 	signal(SIGTSTP,
 	    tstp_handler == (int (*)()) SIG_IGN ? SIG_IGN : SIG_DFL);
 #endif
+	if (norec)
+	    printf("Sorry, no record of this game could be written.\n");
 #ifdef TIOCGLTC
 	Ltc.t_dsuspc = Orig_dsusp;
 	ioctl(1, TIOCSLTC, &Ltc);
@@ -311,6 +316,7 @@ total_winner()
     register struct obj_info *op;
     register int worth;
     register int oldpurse;
+    char ch;
 
     clear();
     standout();
@@ -330,7 +336,10 @@ total_winner()
     addstr("a great profit and are admitted to the Fighters' Guild.\n");
     mvaddstr(LINES - 1, 0, "--Press space to continue--");
     refresh();
-    wait_for(' ');
+    do
+	errno = 0;
+    while (!rg_playing()
+	&& (read(0, &ch, 1) == 1 ? ch != ' ' : errno == EINTR));
     clear();
     mvaddstr(0, 0, "   Worth  Item\n");
     oldpurse = Purse;

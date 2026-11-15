@@ -117,7 +117,7 @@ char **envp;
 
     init_check();			/* check for legal startup */
     if (argc == 2)
-	if (!restore(argv[1], envp))	/* Note: restore will never return */
+	if (!restore(argv[1], envp))	/* Note: restore will now return */
 	    my_exit(1);
     lowtime = (int) time(NULL);
 #ifdef MASTER
@@ -145,6 +145,12 @@ char **envp;
     {
 	printf("\Sorry, the screen must be at least %dx%d\n", NUMLINES, NUMCOLS);
 	endwin();
+	my_exit(1);
+    }
+    if (LINES > 1000 || COLS > 1000)	/* more than a saved game may have */
+    {
+	endwin();
+	printf("Sorry, the screen must be at most 1000x1000\n");
 	my_exit(1);
     }
 
@@ -318,6 +324,16 @@ shell()
     int ret_status;
 
     /*
+     * A saved game being played back runs no shell and leaves the
+     * terminal alone: it only takes the keys that ended the one it ran
+     */
+    if (rg_playing())
+    {
+	After = FALSE;
+	wait_for('\n');
+	return;
+    }
+    /*
      * Set the terminal back to original mode
      */
     move(LINES-1, 0);
@@ -343,6 +359,7 @@ shell()
     if (pid == 0)
     {
 	signal(SIGINT, SIG_DFL);
+	signal(SIGHUP, SIG_DFL);
 	execl(sh == NULL ? "/bin/sh" : sh, "shell", "-i", (char *) 0);
 	perror("No shelly");
 	exit(-1);
@@ -383,6 +400,8 @@ shell()
 my_exit(st)
 int st;
 {
+    if (rg_playing())		/* a file being played back is cut short */
+	rg_refuse("Sorry, saved game was not played back.");
 #ifdef TIOCGLTC
     if (Got_ltc)
     {

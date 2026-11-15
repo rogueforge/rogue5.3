@@ -152,6 +152,8 @@ readchar()
     static char c;
     extern int (*tstp_handler)();
 
+    if (rg_replay(&c))
+	return c;
     cnt = 0;
 #ifdef SIGTSTP
     signal(SIGTSTP, tstp_handler);
@@ -166,6 +168,7 @@ readchar()
 	}
 	else if (cnt++ > 100)	/* if we are getting infinite EOFs */
 	    auto_save(0);	/* save the game */
+    rg_key(c);
     return c;
 }
 

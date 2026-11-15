@@ -7,8 +7,10 @@
 #include <curses.h>
 #include <sys/types.h>
 #include <sys/stat.h>
+#include <fcntl.h>
 #include <errno.h>
 #include <signal.h>
+#include <string.h>
 #include <term.h>
 
 #include "rogue.h"
@@ -23,10 +25,10 @@ static char Frob;
 static STAT Sbuf;
 
 /*
- * save_game:
- *	Implement the "save game" command
+ * save_it:
+ *	Ask where to save the game, and save it
  */
-save_game()
+save_it()
 {
     register FILE *savef;
     register int c;
@@ -119,10 +121,15 @@ int sig;
 
     for (i = 0; i < NSIG; i++)
 	signal(i, SIG_IGN);
+    if (rg_playing())		/* a file being played back is cut short */
+	rg_refuse("Sorry, saved game was not played back.");
+    if (sig != 0)		/* only the end of the input saves */
+	File_name[0] = '\0';
     if (File_name[0] != '\0' && ((savef = fopen(File_name, "w")) != NULL ||
 	(unlink(File_name) >= 0 && (savef = fopen(File_name, "w")) != NULL)))
 	    save_file(savef);
-    exit(0);
+    endwin();
+    exit(rg_fresh() ? 1 : 0);
 }
 
 /*
@@ -155,14 +162,9 @@ register FILE *savef;
     Frob = 0;
     fwrite(&Frob, sizeof Frob, 1, savef);
 
-    fstat(fileno(savef), &Sbuf);
-    encwrite(version, ((char *) sbrk(0) - version), savef);
-    fseek(savef, (long) ((char *) &Sbuf.st_ctime - ((char *) sbrk(0) - version)), 0);
-    fflush(savef);
-    fstat(fileno(savef), &Sbuf);
-    fwrite(&Sbuf.st_ctime, sizeof Sbuf.st_ctime, 1, savef);
+    rg_save(savef);
     fclose(savef);
-    exit(0);
+    exit(rg_fresh() ? 1 : 0);	/* 0 is not for a file that was only read */
 }
 
 /*
@@ -176,20 +178,20 @@ char **envp;
 {
     register int inf;
     register bool syml;
-    register char *sp;
+    register int (*savesig)();
     char fb;
     extern char **environ;
-    char buf[MAXSTR];
+    char buf[MAXSTR], name[MAXSTR];
     STAT sbuf2;
 
     if (strcmp(file, "-r") == 0)
-	file = File_name;
+	file = strcpy(name, File_name);
 
 #ifdef SIGTSTP
     /*
      * If a process can be suspended, this code wouldn't work
      */
-    signal(SIGTSTP, SIG_IGN);
+    savesig = signal(SIGTSTP, SIG_IGN);
 #endif
 
     if ((inf = open(file, 0)) < 0)
@@ -199,15 +201,6 @@ char **envp;
     }
     fstat(inf, &sbuf2);
     syml = is_symlink(file);
-    if (
-#ifdef MASTER
-	!Wizard &&
-#endif
-	unlink(file) < 0)
-    {
-	printf("Cannot unlink file\n");
-	return FALSE;
-    }
 
     fflush(stdout);
     read(inf, &Frob, sizeof Frob);
@@ -220,12 +213,11 @@ char **envp;
     }
 
     sbuf2.st_size -= sizeof Frob;
-    brk(version + sbuf2.st_size);
     lseek(inf, (long) sizeof Frob, 0);
     Frob = fb;
-    encread(version, (unsigned int) sbuf2.st_size, inf);
-    lseek(inf, (long) ((char *) &Sbuf.st_ctime - ((char *) sbrk(0) - version)), 0);
-    read(inf, &Sbuf.st_ctime, sizeof Sbuf.st_ctime);
+    if (!rg_load(inf, (long) sbuf2.st_size))
+	return FALSE;
+    Frob = 0;			/* as it was in the game that was saved */
     /*
      * we do not close the file so that we will have a hold of the
      * inode for as long as possible
@@ -246,8 +238,6 @@ char **envp;
 	    Noscore = TRUE;
 	}
 #endif
-    Mpos = 0;
-    printw(0, 0, "%s: %s", file, ctime(&sbuf2.st_mtime));
 
     /*
      * defeat multiple restarting from the same place
@@ -255,33 +245,20 @@ char **envp;
 #ifdef MASTER
     if (!Wizard)
 #endif
-	if (sbuf2.st_nlink != 1 || syml)
+	if ((sbuf2.st_nlink != 1 || syml) && !rg_checking())
 	{
 	    printf("Cannot restore from a linked file\n");
 	    return FALSE;
 	}
 
-    if (Pstats.s_hpt <= 0)
-    {
-	printf("\"He's dead, Jim\"\n");
-	return FALSE;
-    }
 #ifdef SIGTSTP
-    signal(SIGTSTP, tstp);
+    signal(SIGTSTP, savesig);
 #endif
 
     environ = envp;
-    gettmode();
-    if ((sp = getenv("TERM")) == NULL)
-	sp = Def_term;
-    setterm(sp);
     strcpy(File_name, file);
-    setup();
-    clearok(curscr, TRUE);
     srand(getpid());
-    msg("file name: %s", file);
-    playit();
-    /*NOTREACHED*/
+    return rg_play(File_name, inf, sbuf2.st_mtime);
 }
 
 /*
@@ -350,6 +327,7 @@ int inf;
 	if (*e2 == '\0')
 	    e2 = statlist;
     }
+    return read_size;
 }
 
 /*
@@ -360,7 +338,7 @@ rd_score(top_ten, fd)
 SCORE *top_ten;
 int fd;
 {
-    encread((char *) top_ten, numscores * sizeof (SCORE), fd);
+    return encread((char *) top_ten, numscores * sizeof (SCORE), fd);
 }
 
 /*
