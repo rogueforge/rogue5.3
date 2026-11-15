@@ -234,6 +234,7 @@ char monst;
 	{
 	    fp = signal(SIGINT, SIG_IGN);
 	    wr_score(top_ten, outf);
+	    fflush(outf);
 	    unlock_sc();
 	    signal(SIGINT, fp);
 	}

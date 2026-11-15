@@ -39,6 +39,7 @@
 #ifdef SCOREFILE
 
 static char *Lockfile = "/tmp/.fredlock";
+static int Sc_held;		/* the score file itself is locked */
 
 #endif
 
@@ -429,6 +430,27 @@ ucount()
 #endif
 
 /*
+ * hold_sc:
+ *	Lock the score file itself.  The lock goes when the file is
+ *	closed.  Return TRUE if the file could be locked.
+ */
+hold_sc()
+{
+#ifdef SCOREFILE
+    register int cnt;
+
+    lseek(Fd, 0L, 0);
+    for (cnt = 0; lockf(Fd, F_TLOCK, 0L) < 0; cnt++)
+    {
+	if (cnt == 5 || (errno != EAGAIN && errno != EACCES))
+	    return (Sc_held = FALSE);
+	sleep(1);
+    }
+    return (Sc_held = TRUE);
+#endif
+}
+
+/*
  * lock_sc:
  *	lock the score file.  If it takes too long, ask the user if
  *	they care to wait.  Return TRUE if the lock is successful.
@@ -440,6 +462,8 @@ lock_sc()
     static struct stat sbuf;
     time_t time();
 
+    if (hold_sc())
+	return TRUE;
 over:
     close(8);	/* just in case there are no files left */
     if (open(Lockfile, O_WRONLY|O_CREAT|O_EXCL, 0000) >= 0)
@@ -450,10 +474,11 @@ over:
 	if (open(Lockfile, O_WRONLY|O_CREAT|O_EXCL, 0000) >= 0)
 	    return TRUE;
     }
-    if (stat(Lockfile, &sbuf) < 0)
+    if (lstat(Lockfile, &sbuf) < 0)
     {
-	open(Lockfile, O_WRONLY|O_CREAT|O_EXCL, 0000);
-	return TRUE;
+	if (open(Lockfile, O_WRONLY|O_CREAT|O_EXCL, 0000) >= 0
+	    || lstat(Lockfile, &sbuf) < 0)
+		return TRUE;
     }
     if (time(NULL) - sbuf.st_mtime > 10)
     {
@@ -471,10 +496,11 @@ over:
 	    {
 		if (open(Lockfile, O_WRONLY|O_CREAT|O_EXCL, 0000) >= 0)
 		    return TRUE;
-		if (stat(Lockfile, &sbuf) < 0)
+		if (lstat(Lockfile, &sbuf) < 0)
 		{
-		    open(Lockfile, O_WRONLY|O_CREAT|O_EXCL, 0000);
-		    return TRUE;
+		    if (open(Lockfile, O_WRONLY|O_CREAT|O_EXCL, 0000) >= 0
+			|| lstat(Lockfile, &sbuf) < 0)
+			    return TRUE;
 		}
 		if (time(NULL) - sbuf.st_mtime > 10)
 		{
@@ -496,7 +522,8 @@ over:
 unlock_sc()
 {
 #ifdef SCOREFILE
-    unlink(Lockfile);
+    if (!Sc_held)
+	unlink(Lockfile);
 #endif
 }
 
