@@ -16,7 +16,7 @@
 #define MAXLINES	32	/* maximum number of screen lines used */
 #define MAXCOLS		80	/* maximum number of screen columns used */
 
-#define RN		(((Seed = Seed*11109+13849) >> 16) & 0xffff)
+#define RN		(((Seed = (long) ((unsigned long) Seed*11109+13849)) >> 16) & 0xffff)
 #ifdef CTRL
 #undef CTRL
 #endif
