@@ -118,7 +118,9 @@ char monst;
     {
 	printf("[Press return to continue]");
 	fflush(stdout);
-	gets(Prbuf);
+	if (fgets(Prbuf, MAXSTR, stdin) == NULL)
+	    Prbuf[0] = '\0';
+	Prbuf[strcspn(Prbuf, "\n")] = '\0';
     }
 #ifdef MASTER
     if (Wizard)

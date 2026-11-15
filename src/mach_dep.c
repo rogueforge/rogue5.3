@@ -467,8 +467,7 @@ over:
 	printf("The score file is very busy.  Do you want to wait longer\n");
 	printf("for it to become free so your score can get posted?\n");
 	printf("If so, type \"y\"\n");
-	fgets(Prbuf, MAXSTR, stdin);
-	if (Prbuf[0] == 'y')
+	if (fgets(Prbuf, MAXSTR, stdin) != NULL && Prbuf[0] == 'y')
 	    for (;;)
 	    {
 		if (creat(Lockfile, 0000) >= 0)
