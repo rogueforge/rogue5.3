@@ -129,7 +129,6 @@ bool pr;
 	attach(Lvl_obj, obj);
 	return;
     }
-    discard(obj);
     if (pr)
     {
 	if (Has_hit)
@@ -140,6 +139,7 @@ bool pr;
 	msg("the %s vanishes as it hits the ground",
 	    Weap_info[obj->o_which].oi_name);
     }
+    discard(obj);
 }
 
 /*
