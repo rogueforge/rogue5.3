@@ -61,7 +61,7 @@ int type;
 	when RING:
 	    set_know(obj, Ring_info);
     }
-    msg(inv_name(obj, FALSE));
+    msg("%s", inv_name(obj, FALSE));
 }
 
 /*
