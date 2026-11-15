@@ -133,7 +133,7 @@ int sig;
 save_file(savef)
 register FILE *savef;
 {
-    int _putchar(), creat();
+    int _putchar();
 
     mvcur(0, COLS - 1, LINES - 1, 0);
     if (!CE)
