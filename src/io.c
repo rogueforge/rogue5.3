@@ -18,10 +18,10 @@ static char Msgbuf[MAXMSG+1];
 static int Newpos = 0;
 
 /* VARARGS1 */
-msg(fmt, args)
-char *fmt;
-int args;
+msg(char *fmt, ...)
 {
+    va_list ap;
+
     /*
      * if the string is "", just clear the line
      */
@@ -35,7 +35,9 @@ int args;
     /*
      * otherwise add to the message and flush it out
      */
-    doadd(fmt, &args);
+    va_start(ap, fmt);
+    doadd(fmt, ap);
+    va_end(ap);
     return endmsg();
 }
 
@@ -44,11 +46,13 @@ int args;
  *	Add things to the current message
  */
 /* VARARGS1 */
-addmsg(fmt, args)
-char *fmt;
-int args;
+addmsg(char *fmt, ...)
 {
-    doadd(fmt, &args);
+    va_list ap;
+
+    va_start(ap, fmt);
+    doadd(fmt, ap);
+    va_end(ap);
 }
 
 /*
@@ -103,19 +107,14 @@ endmsg()
  */
 doadd(fmt, args)
 char *fmt;
-int *args;
+va_list args;
 {
-    static FILE junk;
     static char buf[MAXSTR];
 
     /*
      * Do the printf into buf
      */
-    junk._flag = _IOWRT + _IOSTRG;
-    junk._ptr = buf;
-    junk._cnt = 32767;
-    _doprnt(fmt, args, &junk);
-    putc('\0', &junk);
+    vsprintf(buf, fmt, args);
     if (strlen(buf) + Newpos < MAXMSG)
     {
 	strcat(Msgbuf, buf);
