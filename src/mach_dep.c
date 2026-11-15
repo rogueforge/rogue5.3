@@ -135,6 +135,14 @@ setup()
     int checkout();
 #endif
 
+    sprintf(Prbuf, "%d", LINES);
+    setenv("LINES", Prbuf, 1);
+    sprintf(Prbuf, "%d", COLS);
+    setenv("COLUMNS", Prbuf, 1);
+#ifdef NCURSES_VERSION
+    resizeterm(LINES, COLS);
+#endif
+
     signal(SIGHUP, auto_save);
 #ifndef DUMP
     signal(SIGILL, auto_save);
