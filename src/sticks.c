@@ -271,7 +271,7 @@ drain()
 	corp = NULL;
     inpass = (Proom->r_flags & ISGONE);
     dp = drainee;
-    for (mp = Mlist; mp != NULL; mp = next(mp))
+    for (mp = Mlist; mp != NULL && dp < &drainee[39]; mp = next(mp))
 	if (mp->t_room == Proom || mp->t_room == corp ||
 	    (inpass && chat(mp->t_pos.y, mp->t_pos.x) == DOOR &&
 	    &Passages[flat(mp->t_pos.y, mp->t_pos.x) & F_PNUM] == Proom))
