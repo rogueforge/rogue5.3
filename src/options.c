@@ -397,6 +397,8 @@ register char *str;
     register int len;
     register char **i;
     register char *start;
+    register char *tilde;
+    char rest[MAXSTR];
 
     while (*str)
     {
@@ -421,15 +423,14 @@ register char *str;
 		     */
 		    for (str = sp + 1; *str == '='; str++)
 			continue;
+		    start = (char *) op->o_opt;	/* NOSTRICT */
+		    tilde = NULL;
 		    if (*str == '~')
 		    {
-			strcpy((char *) op->o_opt, Home);	  /* NOSTRICT */
-			start = (char *) op->o_opt + strlen(Home);/* NOSTRICT */
+			tilde = str;
 			while (*++str == '/')
 			    continue;
 		    }
-		    else
-			start = (char *) op->o_opt;	/* NOSTRICT */
 		    /*
 		     * Skip to end of string value
 		     */
@@ -449,8 +450,22 @@ register char *str;
 				break;
 			    }
 		    }
-		    else
+		    else if (tilde == NULL)
 			strucpy(start, str, sp - str);
+		    else
+		    {
+			/*
+			 * in the home directory, where the name fits
+			 */
+			strucpy(rest, str, sp - str);
+			if (strlen(Home) + strlen(rest) < MAXSTR)
+			{
+			    strcpy(start, Home);
+			    strcat(start, rest);
+			}
+			else
+			    strucpy(start, tilde, sp - tilde);
+		    }
 		}
 		break;
 	    }
