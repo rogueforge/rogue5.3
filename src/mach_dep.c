@@ -418,17 +418,17 @@ lock_sc()
 
 over:
     close(8);	/* just in case there are no files left */
-    if (creat(Lockfile, 0000) >= 0)
+    if (open(Lockfile, O_WRONLY|O_CREAT|O_EXCL, 0000) >= 0)
 	return TRUE;
     for (cnt = 0; cnt < 5; cnt++)
     {
 	sleep(1);
-	if (creat(Lockfile, 0000) >= 0)
+	if (open(Lockfile, O_WRONLY|O_CREAT|O_EXCL, 0000) >= 0)
 	    return TRUE;
     }
     if (stat(Lockfile, &sbuf) < 0)
     {
-	creat(Lockfile, 0000);
+	open(Lockfile, O_WRONLY|O_CREAT|O_EXCL, 0000);
 	return TRUE;
     }
     if (time(NULL) - sbuf.st_mtime > 10)
@@ -445,11 +445,11 @@ over:
 	if (fgets(Prbuf, MAXSTR, stdin) != NULL && Prbuf[0] == 'y')
 	    for (;;)
 	    {
-		if (creat(Lockfile, 0000) >= 0)
+		if (open(Lockfile, O_WRONLY|O_CREAT|O_EXCL, 0000) >= 0)
 		    return TRUE;
 		if (stat(Lockfile, &sbuf) < 0)
 		{
-		    creat(Lockfile, 0000);
+		    open(Lockfile, O_WRONLY|O_CREAT|O_EXCL, 0000);
 		    return TRUE;
 		}
 		if (time(NULL) - sbuf.st_mtime > 10)
