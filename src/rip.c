@@ -272,7 +272,8 @@ char monst;
 	sprintf(Prbuf, "%d Au", Purse);
 	move(15, center(Prbuf));
 	addstr(Prbuf);
-	mvaddstr(18, 28, sprintf(Prbuf, "%2d", lt->tm_year));
+	sprintf(Prbuf, "%2d", lt->tm_year);
+	mvaddstr(18, 28, Prbuf);
     }
     move(LINES - 1, 0);
     refresh();

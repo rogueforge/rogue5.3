@@ -243,7 +243,7 @@ register int y, x;
 	    return obj;
     }
 #ifdef MASTER
-    msg(sprintf(Prbuf, "Non-object %d,%d", y, x));
+    msg("Non-object %d,%d", y, x);
     return NULL;
 #else
     /* NOTREACHED */
