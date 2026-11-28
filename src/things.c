@@ -515,6 +515,7 @@ char *arg;
 		    leaveok(tw, TRUE);
 		    wrefresh(tw);
 		}
+		delwin(sw);
 		delwin(tw);
 		touchwin(stdscr);
 	    }
