@@ -67,7 +67,7 @@ save_game()
 {
     register FILE *savef;
     register int c;
-    char buf[MAXPATH];
+    char buf[MAXPATH], oname[MAXPATH];
 
     if (!save_ok())
     {
@@ -140,15 +140,17 @@ gotfile:
 	    if ((Sbuf.st_mode & S_IFMT) == S_IFREG)
 		unlink(buf);
 	}
-	strcpy(File_name, buf);
-	c = open(File_name, O_WRONLY|O_CREAT|O_EXCL, 0400);
+	c = open(buf, O_WRONLY|O_CREAT|O_EXCL, 0400);
 	if ((savef = c < 0 ? NULL : fdopen(c, "w")) == NULL)
 	    msg(strerror(errno));
     } while (savef == NULL);
 
+    strcpy(oname, File_name);
+    strcpy(File_name, buf);
     save_file(savef);
     c = errno;
     unlink(File_name);
+    strcpy(File_name, oname);
     touchwin(stdscr);
     msg(strerror(c));
 }
