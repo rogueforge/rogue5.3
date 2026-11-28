@@ -143,6 +143,17 @@ gotfile:
 	c = open(buf, O_WRONLY|O_CREAT|O_EXCL, 0400);
 	if ((savef = c < 0 ? NULL : fdopen(c, "w")) == NULL)
 	    msg(strerror(errno));
+	else if (fstat(fileno(savef), &Sbuf) == 0
+	    && (Sbuf.st_uid != getuid() || (Sbuf.st_mode & 022) != 0))
+	{
+	    fclose(savef);
+	    unlink(buf);
+	    savef = NULL;
+	    msg("a game saved there could not be restored");
+	    addstr("--More--");
+	    refresh();
+	    wait_for(' ');
+	}
     } while (savef == NULL);
 
     strcpy(oname, File_name);
