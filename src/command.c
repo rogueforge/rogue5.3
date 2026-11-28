@@ -22,11 +22,17 @@ command()
 
     if (on(Player, ISHASTE))
 	ntimes++;
-    /*
-     * Let the daemons start up
-     */
-    do_daemons(BEFORE);
-    do_fuses(BEFORE);
+    if (Turn_left != 0)
+	ntimes = Turn_left;
+    else
+    {
+	/*
+	 * Let the daemons start up
+	 */
+	do_daemons(BEFORE);
+	do_fuses(BEFORE);
+    }
+    Turn_left = 0;
     while (ntimes--)
     {
 	if (Has_hit)
@@ -235,7 +241,9 @@ over:
 		    msg("version %s. (mctesq was here)", Release);
 		when 'S':
 		    After = FALSE;
+		    Turn_left = ntimes + 1;
 		    save_game();
+		    Turn_left = 0;
 		when '.': ;			/* Rest command */
 		when ' ': After = FALSE;	/* "Legal" illegal command */
 		when '^':

@@ -87,6 +87,7 @@ int Max_hit;				/* Max damage done to her in To_death */
 int Max_level;				/* Deepest player has gone */
 int Mpos = 0;				/* Where cursor is on top line */
 int No_food = 0;			/* Number of levels without food */
+int Turn_left = 0;			/* Moves left in a turn saved part way */
 int A_class[MAXARMORS] = {		/* Armor class for each armor type */
     8,      /* LEATHER */
     7,      /* RING_MAIL */

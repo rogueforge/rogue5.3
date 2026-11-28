@@ -478,7 +478,7 @@ extern char	Dir_ch, File_name[], Home[], Huh[], *Inv_t_name[],
 extern int	A_class[], Count, Food_left, Hungry_state, Inpack,
 		Inv_type, Lastscore, Level, Max_hit, Max_level, Mpos,
 		N_objs, No_command, No_food, No_move, Ntraps, Purse,
-		Quiet, Vf_hit;
+		Quiet, Turn_left, Vf_hit;
 
 extern unsigned int	numscores;
 
