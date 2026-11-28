@@ -40,6 +40,7 @@
 
 static char *Lockfile = "/tmp/.fredlock";
 static int Sc_held;		/* the score file itself is locked */
+static int Sc_busy;		/* another game keeps it locked */
 
 #endif
 
@@ -447,7 +448,10 @@ hold_sc()
     for (cnt = 0; lockf(Fd, F_TLOCK, 0L) < 0; cnt++)
     {
 	if (cnt == 5 || (errno != EAGAIN && errno != EACCES))
+	{
+	    Sc_busy = (errno == EAGAIN || errno == EACCES);
 	    return (Sc_held = FALSE);
+	}
 	sleep(1);
     }
     return (Sc_held = TRUE);
@@ -468,6 +472,8 @@ lock_sc()
 
     if (hold_sc())
 	return TRUE;
+    if (Sc_busy)
+	return FALSE;
 over:
     close(8);	/* just in case there are no files left */
     if (open(Lockfile, O_WRONLY|O_CREAT|O_EXCL, 0000) >= 0)

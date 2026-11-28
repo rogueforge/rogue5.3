@@ -139,7 +139,7 @@ char monst;
      * Insert her in list if need be
      */
     sc2 = NULL;
-    if (!Noscore)
+    if (!Noscore && sc_lock > 0)
     {
 	uid = getuid();
 	for (scp = top_ten; scp < endp; scp++)
@@ -188,6 +188,8 @@ char monst;
      */
     if (flags != -1)
 	putchar('\n');
+    if (!Noscore && sc_lock <= 0)
+	printf("The score file was kept locked, and this score is not in it.\n");
     printf("Top %s %s:\n", Numname, Allscore ? "Scores" : "Rogueists");
     printf("Rank\tScore\tName\n");
     for (scp = top_ten; scp < endp; scp++)
