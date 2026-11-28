@@ -168,7 +168,9 @@ int sig;
 
     for (i = 0; i < NSIG; i++)
 	signal(i, SIG_IGN);
+#ifdef notdef
     if (Pstats.s_hpt <= 0)
+#endif
 	File_name[0] = '\0';
     if (!save_ok())
     {
