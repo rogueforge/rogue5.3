@@ -52,6 +52,7 @@ char monst;
     register SCORE *top_ten, *endp;
     extern int (*tstp_handler)();
     register FILE *outf;
+    register char *why = NULL;
 #ifdef MASTER
     int prflags = 0;
 #endif
@@ -129,6 +130,12 @@ char monst;
     if (!Noscore)
 	sc_lock = lock_sc();
     i = rd_score(top_ten, Fd);
+    if (i < 0 && sc_lock > 0)
+    {
+	unlock_sc();
+	sc_lock = 0;
+	why = "could not be read";
+    }
     for (scp = sc2 = top_ten; scp < endp; scp++)
 	if ((char *) (scp + 1) - (char *) top_ten <= i && scp->sc_score != 0
 	    && scp->sc_flags <= 3)
@@ -189,7 +196,8 @@ char monst;
     if (flags != -1)
 	putchar('\n');
     if (!Noscore && sc_lock <= 0)
-	printf("The score file was kept locked, and this score is not in it.\n");
+	printf("The score file %s, and this score is not in it.\n",
+	    why == NULL ? "was kept locked" : why);
     printf("Top %s %s:\n", Numname, Allscore ? "Scores" : "Rogueists");
     printf("Rank\tScore\tName\n");
     for (scp = top_ten; scp < endp; scp++)
