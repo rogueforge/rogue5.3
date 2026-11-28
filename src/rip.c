@@ -108,11 +108,8 @@ char monst;
 #ifdef SIGTSTP
     signal(SIGTSTP, tstp_handler == (int (*)()) SIG_IGN ? SIG_IGN : SIG_DFL);
 #endif
-    if (flags >= 0
 #ifdef MASTER
-	    || Wizard
-#endif
-	)
+    if (Wizard)
     {
 	printf("[Press return to continue]");
 	fflush(stdout);
@@ -120,7 +117,6 @@ char monst;
 	    Prbuf[0] = '\0';
 	Prbuf[strcspn(Prbuf, "\n")] = '\0';
     }
-#ifdef MASTER
     if (Wizard)
 	if (strcmp(Prbuf, "names") == 0)
 	    prflags = 1;
@@ -190,6 +186,17 @@ char monst;
     if (prflags != 2)
 #endif
 	put_scores(top_ten, outf, sc2 != NULL);
+    if (flags >= 0
+#ifdef MASTER
+	    && !Wizard
+#endif
+	)
+    {
+	printf("[Press return to continue]");
+	fflush(stdout);
+	if (fgets(Prbuf, MAXSTR, stdin) == NULL)
+	    Prbuf[0] = '\0';
+    }
     /*
      * Print the list
      */
