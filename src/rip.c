@@ -445,7 +445,7 @@ total_winner()
     }
     printw("   %5d  Gold Pieces          ", oldpurse);
     refresh();
-    score(Purse, 2);
+    score(Purse, 2, 0);
     my_exit(0);
 }
 
