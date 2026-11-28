@@ -380,6 +380,7 @@ char **envp;
 	return FALSE;
     }
     Fd = ofd;
+    reset_sc();
 #ifdef MASTER
     if ((Wizard = owiz) != FALSE)
 	Noscore = TRUE;

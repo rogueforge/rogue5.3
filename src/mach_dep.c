@@ -38,9 +38,11 @@
 
 #ifdef SCOREFILE
 
-static char *Lockfile = "/tmp/.fredlock";
+#define LOCKFILE	"/tmp/.fredlock"
+static char *Lockfile = LOCKFILE;
 static int Sc_held;		/* the score file itself is locked */
 static int Sc_busy;		/* another game keeps it locked */
+static int Sc_tried;		/* hold_sc() has tried to lock it */
 
 #endif
 
@@ -439,11 +441,10 @@ hold_sc()
 {
 #ifdef SCOREFILE
     register int cnt;
-    static int tried = FALSE;
 
-    if (tried)
+    if (Sc_tried)
 	return Sc_held;
-    tried = TRUE;
+    Sc_tried = TRUE;
     lseek(Fd, 0L, 0);
     for (cnt = 0; lockf(Fd, F_TLOCK, 0L) < 0; cnt++)
     {
@@ -455,6 +456,25 @@ hold_sc()
 	sleep(1);
     }
     return (Sc_held = TRUE);
+#endif
+}
+
+/*
+ * reset_sc:
+ *	Forget what a restored game says about the scores and the lock
+ */
+reset_sc()
+{
+    numscores = NUMSCORES;
+    Numname = NUMNAME;
+#ifdef ALLSCORES
+    Allscore = TRUE;
+#else
+    Allscore = FALSE;
+#endif
+#ifdef SCOREFILE
+    Lockfile = LOCKFILE;
+    Sc_held = Sc_busy = Sc_tried = FALSE;
 #endif
 }
 

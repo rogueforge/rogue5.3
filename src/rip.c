@@ -123,6 +123,7 @@ char monst;
 	else if (strcmp(Prbuf, "edit") == 0)
 	    prflags = 2;
 #endif
+    sc_lock = -1;
     if (!Noscore)
 	sc_lock = lock_sc();
     i = rd_score(top_ten, Fd);
