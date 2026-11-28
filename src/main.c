@@ -116,7 +116,7 @@ char **envp;
 	else if (strcmp(argv[1], "-d") == 0)
 	{
 	    Dnum = rnd(100);	/* throw away some rnd()s to break patterns */
-	    while (--Dnum)
+	    while (--Dnum > 0)
 		rnd(100);
 	    Purse = rnd(100) + 1;
 	    Level = rnd(100) + 1;
