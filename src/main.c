@@ -110,7 +110,7 @@ char **envp;
 	if (strcmp(argv[1], "-s") == 0)
 	{
 	    Noscore = TRUE;
-	    score(0, -1);
+	    score(0, -1, 0);
 	    exit(0);
 	}
 	else if (strcmp(argv[1], "-d") == 0)
@@ -290,7 +290,7 @@ int sig;
 	mvprintw(LINES - 2, 0, "You quit with %d gold pieces", Purse);
 	move(LINES - 1, 0);
 	refresh();
-	score(Purse, 1);
+	score(Purse, 1, 0);
 	my_exit(0);
     }
     else
