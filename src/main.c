@@ -370,6 +370,7 @@ shell()
 	perror("No shelly");
     if (pid == 0)
     {
+	close(Fd);
 #ifdef SIGXFSZ
 	signal(SIGXFSZ, SIG_DFL);
 #endif
