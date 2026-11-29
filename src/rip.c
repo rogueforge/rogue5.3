@@ -130,6 +130,7 @@ char monst;
 	signal(SIGTSTP,
 	    tstp_handler == (int (*)()) SIG_IGN ? SIG_IGN : SIG_DFL);
 #endif
+	signal(SIGQUIT, leave);		/* endit() would draw on the windows */
 #ifdef TIOCGLTC
 	Ltc.t_dsuspc = Orig_dsusp;
 	ioctl(1, TIOCSLTC, &Ltc);
