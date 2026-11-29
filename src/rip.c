@@ -74,6 +74,7 @@ char monst;
 	signal(SIGTSTP,
 	    tstp_handler == (int (*)()) SIG_IGN ? SIG_IGN : SIG_DFL);
 #endif
+	signal(SIGQUIT, leave);		/* endit() would draw on the windows */
 	if (norec)
 	    printf("Sorry, no record of this game could be written.\n");
 #ifdef TIOCGLTC
