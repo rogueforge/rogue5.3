@@ -387,7 +387,10 @@ over:
 	if (!Running)
 	    Door_stop = FALSE;
 	if (!After)
+	{
 	    ntimes++;
+	    To_death = Kamikaze = FALSE;
+	}
     }
     do_daemons(AFTER);
     do_fuses(AFTER);
