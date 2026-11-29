@@ -148,6 +148,8 @@ char monst;
      * Insert her in list if need be
      */
     sc2 = NULL;
+    if (amount > (unsigned short) ~0)	/* all that sc_score holds */
+	amount = (unsigned short) ~0;
     if (!Noscore && i >= 0)
     {
 	uid = getuid();
