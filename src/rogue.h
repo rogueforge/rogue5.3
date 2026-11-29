@@ -55,6 +55,7 @@
 #define attach(a,b)	_attach(&a,b)
 #define detach(a,b)	_detach(&a,b)
 #define free_list(a)	_free_list(&a)
+#define free_objs(a)	_free_objs(&a)
 #define max(a,b)	((a) > (b) ? (a) : (b))
 #define on(thing,flag)	(((thing).t_flags & (flag)) != 0)
 #define GOLDCALC	(rnd(50 + 10 * Level) + 2)

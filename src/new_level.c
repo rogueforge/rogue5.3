@@ -36,12 +36,12 @@ new_level()
      * Free up the monsters on the last level
      */
     for (tp = Mlist; tp != NULL; tp = next(tp))
-	free_list(tp->t_pack);
+	free_objs(tp->t_pack);
     free_list(Mlist);
     /*
      * Throw away stuff left on the previous level (if anything)
      */
-    free_list(Lvl_obj);
+    free_objs(Lvl_obj);
     do_rooms();				/* Draw rooms */
     do_passages();			/* Draw passages */
     No_food++;

@@ -325,7 +325,7 @@ char ch;
 		money(obj->o_goldval);
 		detach(Lvl_obj, obj);
 		update_mdest(obj);
-		discard(obj);
+		discard_obj(obj);
 		Proom->r_goldval = 0;
 		break;
 	    default:

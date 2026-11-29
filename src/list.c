@@ -67,6 +67,35 @@ register THING **ptr;
 }
 
 /*
+ * _free_objs:
+ *	Throw a whole list of objects away
+ */
+_free_objs(ptr)
+register THING **ptr;
+{
+    register THING *obj;
+
+    while (*ptr != NULL)
+    {
+	obj = *ptr;
+	*ptr = next(obj);
+	discard_obj(obj);
+    }
+}
+
+/*
+ * discard_obj:
+ *	Free up an object, and the name the player called it by
+ */
+discard_obj(obj)
+register THING *obj;
+{
+    if (obj->o_label != NULL)
+	free(obj->o_label);
+    discard(obj);
+}
+
+/*
  * discard:
  *	Free up an item
  */
