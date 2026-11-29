@@ -88,12 +88,14 @@ char monst;
 	    delwin(Hw);
     }
 
-    if (Fd >= 0)
-	outf = fdopen(Fd, "w");
-    else
+    if (Fd < 0 || (outf = fdopen(Fd, "w")) == NULL)
 	return;
 
-    top_ten = (SCORE *) malloc(numscores * sizeof (SCORE));
+    if ((top_ten = (SCORE *) malloc(numscores * sizeof (SCORE))) == NULL)
+    {
+	fclose(outf);
+	return;
+    }
     endp = &top_ten[numscores];
     for (scp = top_ten; scp < endp; scp++)
     {
