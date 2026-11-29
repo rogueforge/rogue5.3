@@ -55,7 +55,7 @@ int ydelta, xdelta;
 	!hit_monster(unc(obj->o_pos), obj))
 	    fall(obj, TRUE);
     else
-	discard(obj);
+	discard_obj(obj);
 }
 
 /*
@@ -147,7 +147,7 @@ bool pr;
 	msg("the %s vanishes as it hits the ground",
 	    obj->o_type == WEAPON ? Weap_info[obj->o_which].oi_name : "object");
     }
-    discard(obj);
+    discard_obj(obj);
 }
 
 /*
