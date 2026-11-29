@@ -54,6 +54,16 @@ new_level()
 	Ntraps = rnd(Level / 4) + 1;
 	if (Ntraps > MAXTRAPS)
 	    Ntraps = MAXTRAPS;
+	/*
+	 * A trap is hidden in a square of floor, one to a square, and a
+	 * level of small rooms or mazes can have fewer of those than
+	 * traps to hide: hide as many as there are room for
+	 */
+	for (i = 0, pp = Places; pp < &Places[MAXCOLS*MAXLINES]; pp++)
+	    if (pp->p_ch == FLOOR && (pp->p_flags & F_REAL))
+		i++;
+	if (Ntraps > i)
+	    Ntraps = i;
 	i = Ntraps;
 	while (i--)
 	{
