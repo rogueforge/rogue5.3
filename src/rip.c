@@ -224,7 +224,12 @@ char monst;
 	    else if (prflags == 2)
 	    {
 		fflush(stdout);
-		if (fgets(Prbuf, 10, stdin) != NULL && Prbuf[0] == 'd')
+		if (fgets(Prbuf, 10, stdin) == NULL)
+		    Prbuf[0] = '\0';
+		else if (Prbuf[strcspn(Prbuf, "\n")] == '\0')
+		    while ((i = getchar()) != '\n' && i != EOF)
+			continue;
+		if (Prbuf[0] == 'd')
 		{
 		    for (sc2 = scp; sc2 < endp - 1; sc2++)
 			*sc2 = *(sc2 + 1);
