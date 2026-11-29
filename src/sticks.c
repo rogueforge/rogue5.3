@@ -38,7 +38,7 @@ register THING *cur;
 do_zap()
 {
     register THING *obj, *tp;
-    register int y, x;
+    register int y, x, cnt;
     register char *name;
     register THING *pp;
     char monster, oldch, omonst;
@@ -147,10 +147,17 @@ do_zap()
 			    mvaddch(y, x, tp->t_oldch);
 			if (obj->o_which == WS_TELAWAY)
 			{
+			    cnt = 0;
 			    do
 			    {
-				find_floor((struct room *) NULL, &tp->t_pos, FALSE, TRUE);
-			    } while (ce(tp->t_pos, Hero));
+				if (cnt++ >= MAXTELE)
+				{
+				    tp->t_pos.y = y;	/* nowhere to go */
+				    tp->t_pos.x = x;
+				    break;
+				}
+			    } while (!find_floor((struct room *) NULL,
+				&tp->t_pos, 1, TRUE) || ce(tp->t_pos, Hero));
 			    move(tp->t_pos.y, tp->t_pos.x);
 			    if (see_monst(tp))
 				addch(tp->t_disguise);
