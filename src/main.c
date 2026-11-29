@@ -29,6 +29,12 @@ char **envp;
     int quit(), exit();
     char *getpass(), *crypt();
 
+    /*
+     * Open the score file and give up any set-id privileges first,
+     * before anything is read from the environment or the terminal
+     */
+    open_score();
+
 #ifndef DUMP
     signal(SIGQUIT, exit);
     signal(SIGILL, exit);
@@ -105,7 +111,6 @@ char **envp;
     /*
      * check for print-score option
      */
-    open_score();
     if (argc == 2)
 	if (strcmp(argv[1], "-s") == 0)
 	{
