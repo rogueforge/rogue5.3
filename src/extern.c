@@ -174,7 +174,7 @@ struct room Passages[MAXPASS] =		/* One for each passage */
     { {0, 0}, {0, 0}, {0, 0}, 0, ISGONE|ISDARK, 0, 0 }
 };
 
-char Vf_dmg[] = "%%%x0";
+char Vf_dmg[16] = "%%%x0";			/* room for any count of hits */
 
 #define ___ 1
 #define XX 10
