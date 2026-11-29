@@ -258,6 +258,7 @@ register int y, x;
 eat()
 {
     register THING *obj;
+    register bool discardit;
 
     if ((obj = get_item("eat", FOOD)) == NULL)
 	return;
@@ -276,6 +277,7 @@ eat()
     Hungry_state = 0;
     if (obj == Cur_weapon)
 	Cur_weapon = NULL;
+    discardit = (obj->o_count == 1);
     leave_pack(obj, FALSE, FALSE);
     if (obj->o_which == 1)
 	msg("my, that was a yummy %s", Fruit);
@@ -288,6 +290,8 @@ eat()
 	}
 	else
 	    msg("%s, that tasted good", choose_str("oh, wow", "yum"));
+    if (discardit)
+	discard(obj);
 }
 
 /*
