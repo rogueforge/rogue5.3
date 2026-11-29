@@ -10,6 +10,7 @@
 #include <time.h>
 #include <signal.h>
 #include <sys/types.h>
+#include <sys/resource.h>
 #include <pwd.h>
 #include <ctype.h>
 #include <term.h>
@@ -53,9 +54,10 @@ char monst;
 #ifdef MASTER
     int prflags = 0;
 #endif
-    int (*fp)();
+    int (*fp)(), (*tp)(), (*qp)();
     int uid;
     bool norec;
+    struct rlimit lim;
     static char *reason[] = {
 	"killed",
 	"quit",
@@ -256,13 +258,19 @@ char monst;
     /*
      * Update the list file
      */
-    if (sc2 != NULL)
+    if (sc2 != NULL && (getrlimit(RLIMIT_FSIZE, &lim) != 0
+	|| lim.rlim_cur >= numscores * sizeof (SCORE)))
     {
 	if (lock_sc())
 	{
 	    fp = signal(SIGINT, SIG_IGN);
+	    tp = signal(SIGTERM, SIG_IGN);
+	    qp = signal(SIGQUIT, SIG_IGN);
 	    wr_score(top_ten, outf);
+	    fflush(outf);
 	    unlock_sc();
+	    signal(SIGQUIT, qp);
+	    signal(SIGTERM, tp);
 	    signal(SIGINT, fp);
 	}
     }
