@@ -9,6 +9,7 @@
 #include <time.h>
 #include <signal.h>
 #include <sys/types.h>
+#include <sys/resource.h>
 #include <sys/time.h>
 #include <pwd.h>
 #include <ctype.h>
@@ -379,12 +380,21 @@ FILE *outf;
 int changed;
 {
     register int (*fp)();
+    sigset_t set, oset;
+    struct rlimit lim;
 
+    if (getrlimit(RLIMIT_FSIZE, &lim) == 0
+	&& lim.rlim_cur < numscores * sizeof (SCORE))
+	    changed = FALSE;
     if (changed)
     {
 	fseek(outf, 0L, 0);
 	fp = signal(SIGINT, SIG_IGN);
+	sigfillset(&set);		/* a signal now would leave part */
+	sigprocmask(SIG_BLOCK, &set, &oset);
 	wr_score(top_ten, outf);
+	fflush(outf);
+	sigprocmask(SIG_SETMASK, &oset, (sigset_t *) NULL);
 	signal(SIGINT, fp);
     }
     fclose(outf);
