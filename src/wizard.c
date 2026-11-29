@@ -213,7 +213,8 @@ teleport()
     static coord c;
 
     mvaddch(Hero.y, Hero.x, floor_at());
-    find_floor((struct room *) NULL, &c, FALSE, TRUE);
+    if (!find_floor((struct room *) NULL, &c, MAXTELE, TRUE))
+	c = Hero;			/* nowhere to go */
     if (roomin(&c) != Proom)
     {
 	leave_room(&Hero);
