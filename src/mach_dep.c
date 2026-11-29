@@ -121,6 +121,7 @@ open_score()
     {
 	close(Fd);
 	Fd = -1;
+	errno = EPERM;
     }
     if (Fd == -1)
 	perror(SCOREFILE);
