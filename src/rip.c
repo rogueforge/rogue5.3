@@ -132,12 +132,18 @@ char monst;
 	else if (strcmp(Prbuf, "edit") == 0)
 	    prflags = 2;
 #endif
-    rd_score(top_ten, Fd);
+    i = rd_score(top_ten, Fd);
+    for (scp = sc2 = top_ten; scp < endp; scp++)
+	if ((char *) (scp + 1) - (char *) top_ten <= i && scp->sc_score != 0
+	    && scp->sc_flags <= 3)
+		*sc2++ = *scp;
+    while (sc2 < endp)
+	sc2++->sc_score = 0;
     /*
      * Insert her in list if need be
      */
     sc2 = NULL;
-    if (!Noscore)
+    if (!Noscore && i >= 0)
     {
 	uid = getuid();
 	for (scp = top_ten; scp < endp; scp++)
@@ -182,8 +188,14 @@ char monst;
      */
     if (flags != -1)
 	putchar('\n');
-    printf("Top %s %s:\n", Numname, Allscore ? "Scores" : "Rogueists");
-    printf("Rank\tScore\tName\n");
+    if (i < 0)
+	printf("The score file could not be read%s.\n",
+	    Noscore ? "" : ", and this score is not in it");
+    else
+    {
+	printf("Top %s %s:\n", Numname, Allscore ? "Scores" : "Rogueists");
+	printf("Rank\tScore\tName\n");
+    }
     for (scp = top_ten; scp < endp; scp++)
     {
 	if (scp->sc_score) {
