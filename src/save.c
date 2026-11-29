@@ -43,7 +43,10 @@ over:
     {
 	for (;;)
 	{
-	    msg("save file (%s)? ", File_name);
+	    if ((c = strlen(File_name)) <= NUMCOLS - 24)
+		msg("save file (%s)? ", File_name);
+	    else			/* what fits on the top line */
+		msg("save file (...%s)? ", &File_name[c - (NUMCOLS - 27)]);
 	    c = readchar();
 	    Mpos = 0;
 	    if (c == ESCAPE)
