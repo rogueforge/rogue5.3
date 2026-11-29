@@ -62,9 +62,10 @@ bool silent;
 
     if (Pack == NULL)
     {
+	if (!pack_room(from_floor, obj))
+	    return;
 	Pack = obj;
 	obj->o_packch = pack_char();
-	Inpack++;
     }
     else
     {
