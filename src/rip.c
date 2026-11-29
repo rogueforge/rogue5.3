@@ -150,6 +150,7 @@ char monst;
 	fclose(outf);
 	return;
     }
+    memset((char *) top_ten, 0, numscores * sizeof (SCORE));
     endp = &top_ten[numscores];
     for (scp = top_ten; scp < endp; scp++)
     {
