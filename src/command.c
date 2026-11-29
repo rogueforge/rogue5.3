@@ -8,6 +8,8 @@
 #include <ctype.h>
 #include "rogue.h"
 
+#define MAXROUNDS	9999	/* of a fight to the death: the largest count */
+
 /*
  * command:
  *	Process the user commands
@@ -19,6 +21,7 @@ command()
     register char *fp;
     register THING *mp;
     static char countch, direction, newcount = FALSE;
+    static int rounds;		/* of a fight to the death, with no key read */
 
     if (on(Player, ISHASTE))
 	ntimes++;
@@ -60,12 +63,15 @@ command()
 #endif
 	if (!No_command)
 	{
+	    if (To_death && ++rounds > MAXROUNDS)
+		To_death = Kamikaze = FALSE;
 	    if (Running || To_death)
 		ch = Runch;
 	    else if (Count)
 		ch = countch;
 	    else
 	    {
+		rounds = 0;
 		rg_safe();
 		ch = readchar();
 		Move_on = FALSE;
