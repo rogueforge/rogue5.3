@@ -80,6 +80,51 @@ get_reply()
 }
 
 /*
+ * leave_screen:
+ *	Wait for return under the last screen of the game, and leave
+ *	curses for the list of scores.
+ */
+static
+leave_screen(norec)
+bool norec;
+{
+    extern int (*tstp_handler)();
+    register int (*oint)();
+
+    /*
+     * A terminal that keeps a screen of its own for curses takes it
+     * back at endwin(), so the last screen is read before then
+     */
+    if (norec)
+    {
+	move(LINES - 1, 0);
+	clrtoeol();
+	addstr("Sorry, no record of this game could be written.  ");
+    }
+    addstr("[Press return to continue]");
+    oint = signal(SIGINT, leave);	/* the default would leave curses up */
+    get_reply();
+    endwin();
+    signal(SIGINT, oint);
+#ifdef SIGTSTP
+    signal(SIGTSTP,
+	tstp_handler == (int (*)()) SIG_IGN ? SIG_IGN : SIG_DFL);
+#endif
+    signal(SIGQUIT, leave);		/* endit() would draw on the windows */
+#ifdef TIOCGLTC
+    Ltc.t_dsuspc = Orig_dsusp;
+    ioctl(1, TIOCSLTC, &Ltc);
+#endif
+    /*
+     * free up space to "guarantee" there is space for the top_ten
+     */
+    delwin(stdscr);
+    delwin(curscr);
+    if (Hw != NULL)
+	delwin(Hw);
+}
+
+/*
  * score:
  *	Figure score and post it.
  */
@@ -93,13 +138,12 @@ char monst;
     register int i;
     register SCORE *sc2;
     register SCORE *top_ten, *endp;
-    extern int (*tstp_handler)();
     register FILE *outf;
 #ifdef MASTER
     int prflags = 0;
 #endif
     int uid;
-    bool norec;
+    bool norec, inscr;
     bool locked = TRUE;
     static char *reason[] = {
 	"killed",
@@ -111,45 +155,27 @@ char monst;
     norec = !rg_result(amount, flags, monst);
     start_score();
 
-    if (flags >= 0)
+    inscr = (flags >= 0);		/* the last screen is still up */
+#ifdef MASTER
+    if (inscr && Wizard)		/* the reply says what to do */
     {
-	/*
-	 * A terminal that keeps a screen of its own for curses takes it
-	 * back at endwin(), so the last screen is read before then
-	 */
-	if (norec)
-	{
-	    move(LINES - 1, 0);
-	    clrtoeol();
-	    addstr("Sorry, no record of this game could be written.  ");
-	}
-	addstr("[Press return to continue]");
-	get_reply();
-	endwin();
-#ifdef SIGTSTP
-	signal(SIGTSTP,
-	    tstp_handler == (int (*)()) SIG_IGN ? SIG_IGN : SIG_DFL);
-#endif
-	signal(SIGQUIT, leave);		/* endit() would draw on the windows */
-#ifdef TIOCGLTC
-	Ltc.t_dsuspc = Orig_dsusp;
-	ioctl(1, TIOCSLTC, &Ltc);
-#endif
-	/*
-	 * free up space to "guarantee" there is space for the top_ten
-	 */
-	delwin(stdscr);
-	delwin(curscr);
-	if (Hw != NULL)
-	    delwin(Hw);
+	leave_screen(norec);
+	inscr = FALSE;
     }
+#endif
 
     if (Fd < 0 || (outf = fdopen(Fd, "w")) == NULL)
+    {
+	if (inscr)
+	    leave_screen(norec);
 	return;
+    }
 
     if ((top_ten = (SCORE *) malloc(numscores * sizeof (SCORE))) == NULL)
     {
 	fclose(outf);
+	if (inscr)
+	    leave_screen(norec);
 	return;
     }
     memset((char *) top_ten, 0, numscores * sizeof (SCORE));
@@ -247,6 +273,8 @@ char monst;
     if (prflags != 2)
 #endif
 	put_scores(top_ten, outf, sc2 != NULL);
+    if (inscr)
+	leave_screen(norec);
     /*
      * Print the list
      */
