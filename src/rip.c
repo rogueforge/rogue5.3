@@ -351,6 +351,7 @@ char monst;
     if (prflags == 2)
 	put_scores(top_ten, outf, sc2 != NULL && locked);
 #endif
+    free((char *) top_ten);
 }
 
 /*
