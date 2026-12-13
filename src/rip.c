@@ -469,12 +469,22 @@ char *str;
  * total_winner:
  *	Code for a winner
  */
+int Endsig;
+
+static void
+endwait(sig)
+int sig;
+{
+    Endsig = sig;
+}
+
 total_winner()
 {
     register THING *obj;
     register struct obj_info *op;
     register int worth;
     register int oldpurse;
+    struct sigaction sa, ohup, oterm;
 
     clear();
     standout();
@@ -494,7 +504,19 @@ total_winner()
     addstr("a great profit and are admitted to the Fighters' Guild.\n");
     mvaddstr(LINES - 1, 0, "--Press space to continue--");
     refresh();
+    sa.sa_handler = endwait;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = 0;
+    sigaction(SIGHUP, &sa, &ohup);
+    sigaction(SIGTERM, &sa, &oterm);
     rg_space();
+    sigaction(SIGHUP, &ohup, NULL);
+    sigaction(SIGTERM, &oterm, NULL);
+    if (Endsig != 0)
+    {
+	close(0);
+	open("/dev/null", O_RDONLY);
+    }
     clear();
     mvaddstr(0, 0, "   Worth  Item\n");
     oldpurse = Purse;
@@ -560,7 +582,7 @@ total_winner()
     printw("   %5d  Gold Pieces          ", oldpurse);
     refresh();
     score(Purse, 2, 0);
-    my_exit(0);
+    my_exit(Endsig == SIGTERM ? 1 : 0);	/* stopped, though scored */
 }
 
 /*
