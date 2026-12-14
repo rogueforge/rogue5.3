@@ -515,6 +515,7 @@ total_winner()
     register int oldpurse;
     struct sigaction sa, ohup, oterm;
 
+    signal(SIGQUIT, SIG_IGN);	/* endit() would not score the win */
     clear();
     standout();
     addstr("                                                               \n");
