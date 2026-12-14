@@ -122,9 +122,7 @@ open_score()
 	close(Fd);
 	Fd = -1;
     }
-    if (Fd == -1)
-	perror(SCOREFILE);
-    else if (Fd < 0)
+    if (Fd < 0)
 	Fd = -1;
 #else
     Fd = -1;
