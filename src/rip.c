@@ -140,6 +140,7 @@ char monst;
     register SCORE *top_ten, *endp;
     register FILE *outf;
     int (*oquit)();
+    sigset_t set, oset;
 #ifdef MASTER
     int prflags = 0;
 #endif
@@ -196,6 +197,10 @@ char monst;
     {
 	signal(SIGINT, SIG_IGN);
 	oquit = signal(SIGQUIT, SIG_IGN);
+	sigemptyset(&set);	/* and these wait until it is written */
+	sigaddset(&set, SIGHUP);
+	sigaddset(&set, SIGTERM);
+	sigprocmask(SIG_BLOCK, &set, &oset);
     }
     else
 	signal(SIGINT, SIG_DFL);
@@ -284,6 +289,7 @@ char monst;
     {
 	signal(SIGINT, SIG_DFL);
 	signal(SIGQUIT, oquit);
+	sigprocmask(SIG_SETMASK, &oset, (sigset_t *) NULL);
     }
     if (inscr)
 	leave_screen(norec);
