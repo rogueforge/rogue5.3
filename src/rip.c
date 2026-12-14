@@ -139,6 +139,7 @@ char monst;
     register SCORE *sc2;
     register SCORE *top_ten, *endp;
     register FILE *outf;
+    int (*oquit)();
 #ifdef MASTER
     int prflags = 0;
 #endif
@@ -191,7 +192,13 @@ char monst;
 	scp->sc_uid = RN;
     }
 
-    signal(SIGINT, SIG_DFL);
+    if (flags >= 0)		/* neither may lose the score of a game */
+    {
+	signal(SIGINT, SIG_IGN);
+	oquit = signal(SIGQUIT, SIG_IGN);
+    }
+    else
+	signal(SIGINT, SIG_DFL);
 #ifdef SIGWINCH
     signal(SIGWINCH, SIG_IGN);
 #endif
@@ -273,6 +280,11 @@ char monst;
     if (prflags != 2)
 #endif
 	put_scores(top_ten, outf, sc2 != NULL);
+    if (flags >= 0)		/* it is written: they may end the rest */
+    {
+	signal(SIGINT, SIG_DFL);
+	signal(SIGQUIT, oquit);
+    }
     if (inscr)
 	leave_screen(norec);
     /*
